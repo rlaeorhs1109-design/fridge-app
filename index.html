@@ -8,7 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="냉장고파먹기" />
   <title>우리집 냉장고 파먹기</title>
-  <link id="dynamic-manifest" rel="manifest" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" />
   <style>
     :root {
@@ -37,7 +38,6 @@
       padding-bottom: calc(74px + var(--safe-bottom));
       overscroll-behavior-y: none;
     }
-    /* Header */
     .header {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -74,15 +74,11 @@
       gap: 4px;
     }
     .install-btn:active { transform: scale(0.96); }
-
-    /* Container */
     .container {
       max-width: 600px;
       margin: 0 auto;
       padding: 12px 14px;
     }
-
-    /* Sub Tabs / Pills */
     .pills {
       display: flex;
       gap: 6px;
@@ -107,8 +103,6 @@
       color: #fff;
       border-color: var(--text);
     }
-
-    /* Summary Cards */
     .summary-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -124,8 +118,6 @@
     }
     .sum-num { font-size: 17px; font-weight: 800; }
     .sum-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
-
-    /* Search & Add Bar */
     .action-row {
       display: flex;
       gap: 8px;
@@ -151,8 +143,6 @@
       cursor: pointer;
       white-space: nowrap;
     }
-
-    /* Item Card */
     .item-card {
       background: #fff;
       border-radius: 14px;
@@ -191,8 +181,6 @@
       color: var(--muted);
       margin-top: 4px;
     }
-
-    /* Controls */
     .qty-ctrl {
       display: flex;
       align-items: center;
@@ -229,8 +217,6 @@
     .st-full { background: #dcfce7; color: #166534; }
     .st-half { background: #fef3c7; color: #92400e; }
     .st-low { background: #fee2e2; color: #991b1b; }
-
-    /* Recipe Card */
     .recipe-card {
       background: #fff;
       border-radius: 16px;
@@ -308,8 +294,6 @@
       font-weight: 700;
       cursor: pointer;
     }
-
-    /* Shopping List */
     .shop-card {
       background: #fff;
       border-radius: 12px;
@@ -348,8 +332,6 @@
       margin-top: 8px;
       cursor: pointer;
     }
-
-    /* Share & Backup Cards */
     .panel-card {
       background: #fff;
       border-radius: 16px;
@@ -382,8 +364,6 @@
       margin-bottom: 8px;
       resize: none;
     }
-
-    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -425,8 +405,6 @@
       padding: 1px 5px;
       border-radius: 10px;
     }
-
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -498,8 +476,6 @@
       border-color: var(--primary);
       color: var(--primary-dark);
     }
-
-    /* Toast */
     .toast {
       position: fixed;
       top: calc(68px + var(--safe-top));
@@ -626,7 +602,7 @@
       </div>
       <div class="panel-card" style="background:#f9fafb;">
         <p class="panel-title">🤖 갤럭시 (Chrome 브라우저)</p>
-        <p class="panel-desc" style="margin-bottom:0;">우측 상단 <strong>[⋮ 메뉴]</strong> → <strong>[홈 화면에 추가]</strong> 또는 <strong>[앱 설치]</strong>를 누르면 바탕화면에 앱 아이콘이 생성됩니다.</p>
+        <p class="panel-desc" style="margin-bottom:0;">우측 상단 <strong>[⋮ 메뉴]</strong> → <strong>[앱 설치]</strong> 또는 <strong>[홈 화면에 추가]</strong>를 누르면 바탕화면에 앱 아이콘이 생성됩니다.</p>
       </div>
       <div class="panel-card" style="background:#f9fafb; margin-bottom:0;">
         <p class="panel-title">🍎 아이폰 (Safari 브라우저)</p>
@@ -636,8 +612,13 @@
   </div>
 
 <script>
-// 1. Dynamic PWA Manifest & Icon Generator (Single-File GitHub Pages Ready)
+// 1. 정식 PWA 서비스 워커 등록 & 아이폰 아이콘 생성
 (function initPWA() {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
   try {
     const canvas = document.createElement('canvas');
     canvas.width = 512; canvas.height = 512;
@@ -650,20 +631,7 @@
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('🧊', 256, 270);
-    const iconUrl = canvas.toDataURL('image/png');
-    document.getElementById('dynamic-apple-icon').href = iconUrl;
-
-    const manifest = {
-      name: '우리집 냉장고 파먹기',
-      short_name: '냉장고파먹기',
-      start_url: location.href.split('#')[0],
-      display: 'standalone',
-      background_color: '#f3f4f6',
-      theme_color: '#10b981',
-      icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png' }]
-    };
-    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-    document.getElementById('dynamic-manifest').href = URL.createObjectURL(blob);
+    document.getElementById('dynamic-apple-icon').href = canvas.toDataURL('image/png');
   } catch (e) {}
 })();
 
@@ -682,7 +650,7 @@ function handleInstallClick() {
   }
 }
 
-// 2. Master Storage & Version-Safe Migration (Never overwrites user data on updates)
+// 2. Master Storage & Version-Safe Migration
 const MASTER_KEY = 'fridge_master_data_v1';
 const APP_SCHEMA_VERSION = 3;
 
@@ -753,7 +721,6 @@ function saveState() {
   updateShopBadge();
 }
 
-// Check URL Hash Sync (#sync=...)
 (function checkUrlSync() {
   if (location.hash && location.hash.startsWith('#sync=')) {
     try {
@@ -770,7 +737,6 @@ function saveState() {
   }
 })();
 
-// 3. 45 Korean Home Recipes Database
 const RECIPES = [
   { name: '돼지고기 김치찌개', cat: '찌개·국', ings: ['김치', '삼겹살', '두부', '대파', '양파'], steps: '냄비에 삼겹살과 김치를 볶다가 물을 붓고 끓입니다. 양파, 두부, 대파를 넣고 다진마늘·국간장으로 간을 맞춥니다.' },
   { name: '참치 김치찌개', cat: '찌개·국', ings: ['김치', '참치캔', '두부', '대파', '양파'], steps: '김치를 참기름에 볶은 뒤 물을 붓고 끓이다 참치캔과 두부, 대파를 넣어 한소끔 더 끓입니다.' },
@@ -784,7 +750,6 @@ const RECIPES = [
   { name: '소고기 미역국', cat: '찌개·국', ings: ['미역', '소고기', '다진마늘'], steps: '불린 미역과 소고기를 참기름에 충분히 볶은 뒤 물을 붓고 뽀얀 국물이 우러날 때까지 끓입니다.' },
   { name: '감자 계란국', cat: '찌개·국', ings: ['감자', '달걀', '대파'], steps: '나박 썬 감자를 육수에 먼저 익힌 뒤 풀어둔 달걀을 천천히 부어 부드럽게 끓여냅니다.' },
   { name: '바지락 된장국', cat: '찌개·국', ings: ['된장', '바지락', '애호박', '대파'], steps: '해감한 바지락과 된장을 푼 육수를 끓이다가 애호박과 대파를 넣고 한소끔 끓입니다.' },
-
   { name: '매콤 제육볶음', cat: '볶음·구이', ings: ['삼겹살', '양파', '대파', '고추장'], steps: '고추장·고춧가루·간장·설탕·마늘 양념에 재운 돼지고기를 센 불에서 양파, 대파와 함께 빠르게 볶아냅니다.' },
   { name: '오징어볶음', cat: '볶음·구이', ings: ['오징어', '양파', '대파', '당근'], steps: '손질한 오징어와 채소를 매콤한 고추장 양념에 센 불로 볶아 물기가 생기지 않게 완성합니다.' },
   { name: '소시지 야채볶음(쏘야)', cat: '볶음·구이', ings: ['소시지', '양파', '파프리카', '케첩'], steps: '칼집 낸 소시지와 양파를 볶다가 케첩, 굴소스, 올리고당을 넣고 윤기 나게 볶습니다.' },
@@ -796,7 +761,6 @@ const RECIPES = [
   { name: '스팸 감자볶음', cat: '볶음·구이', ings: ['스팸', '감자', '양파'], steps: '깍둑 썬 감자를 먼저 노릇하게 익힌 뒤 스팸과 양파를 넣고 후추를 뿌려 볶습니다.' },
   { name: '삼겹살 숙주볶음', cat: '볶음·구이', ings: ['삼겹살', '숙주', '대파'], steps: '삼겹살을 노릇하게 구운 기름에 아삭한 숙주와 굴소스를 넣고 센 불에서 1분간 휘리릭 볶습니다.' },
   { name: '간장 닭볶음', cat: '볶음·구이', ings: ['닭고기', '감자', '양파', '당근', '대파'], steps: '닭고기와 감자, 당근을 간장·설탕·마늘 양념과 물을 넣고 국물이 자작해질 때까지 조립니다.' },
-
   { name: '김치볶음밥', cat: '덮밥·면', ings: ['김치', '달걀', '대파', '스팸'], steps: '파기름을 낸 뒤 잘게 썬 김치와 스팸을 볶고 밥을 넣어 볶은 후 반숙 계란후라이를 올립니다.' },
   { name: '스팸마요덮밥', cat: '덮밥·면', ings: ['스팸', '달걀', '양파', '마요네즈'], steps: '간장·설탕에 조린 양파와 노릇하게 구운 스팸, 스크램블 에그를 밥 위에 올리고 마요네즈를 뿌립니다.' },
   { name: '버터 계란간장밥', cat: '덮밥·면', ings: ['달걀', '버터', '대파'], steps: '따뜻한 밥에 버터 한 조각과 반숙 계란후라이를 올리고 간장과 참기름을 한 바퀴 둘러 비벼 먹습니다.' },
@@ -809,7 +773,6 @@ const RECIPES = [
   { name: '새콤달콤 비빔국수', cat: '덮밥·면', ings: ['소면', '김치', '오이', '달걀'], steps: '삶은 소면을 찬물에 헹군 뒤 잘게 썬 김치와 고추장·식초·설탕·참기름 양념에 비벼 삶은 달걀을 올립니다.' },
   { name: '간장계란국수', cat: '덮밥·면', ings: ['소면', '달걀', '대파'], steps: '삶은 소면에 간장, 설탕, 참기름을 넣고 비빈 뒤 반숙 계란후라이와 송송 썬 대파를 올립니다.' },
   { name: '계란치즈 라면', cat: '덮밥·면', ings: ['라면', '달걀', '치즈', '대파'], steps: '라면이 거의 익을 때 달걀을 풀지 않고 올린 뒤 불을 끄고 슬라이스 치즈 한 장을 얹어 녹입니다.' },
-
   { name: '도톰 계란말이', cat: '반찬·야식', ings: ['달걀', '대파', '당근'], steps: '소금 간을 한 계란물에 다진 대파와 당근을 섞어 약불에서 여러 겹으로 돌돌 말아줍니다.' },
   { name: '매콤 두부조림', cat: '반찬·야식', ings: ['두부', '대파', '양파'], steps: '노릇하게 부친 두부 위에 간장·고춧가루·다진마늘·대파 양념장을 얹고 자작하게 조립니다.' },
   { name: '노릇노릇 스팸구이', cat: '반찬·야식', ings: ['스팸'], steps: '뜨거운 물에 한 번 헹군 스팸을 0.7cm 두께로 썰어 기름 없이 앞뒤로 노릇하게 굽습니다.' },
@@ -822,7 +785,6 @@ const RECIPES = [
   { name: '부드러운 우유 감자수프', cat: '반찬·야식', ings: ['감자', '우유', '버터', '양파'], steps: '버터에 양파와 얇게 썬 감자를 볶다가 우유를 붓고 푹 익힌 뒤 으깨어 소금·후추로 간합니다.' }
 ];
 
-// 4. UI State & Rendering
 let currentTab = 'fridge';
 let fridgeFilter = '전체';
 let searchQuery = '';
@@ -869,7 +831,6 @@ function render() {
   else if (currentTab === 'share') renderShare(main);
 }
 
-// --- TAB 1: FRIDGE ---
 function renderFridge(main) {
   const total = state.items.length;
   const urgentCount = state.items.filter(it => {
@@ -991,7 +952,6 @@ function consumeAll(id) {
   }, 80);
 }
 
-// --- ADD MODAL ---
 const QUICK_ITEMS = [
   { name: '삼겹살', loc: '냉장', mode: 'count', qty: 1, unit: '팩' },
   { name: '달걀', loc: '냉장', mode: 'count', qty: 10, unit: '구' },
@@ -1060,7 +1020,6 @@ function saveNewItem() {
   render();
 }
 
-// --- TAB 2: RECIPES ---
 function computeMatchedRecipes() {
   if (recipeCache) return recipeCache;
   const ownedNames = state.items.map(i => i.name.replace(/\s+/g, ''));
@@ -1083,7 +1042,7 @@ function renderRecipes(main) {
   const all = computeMatchedRecipes();
   const list = recipeCat === '전체' ? all : all.filter(r => r.cat === recipeCat);
 
-  const cardsHtml = list.map((rec, idx) => {
+  const cardsHtml = list.map((rec) => {
     const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(rec.name + ' 황금레시피')}`;
     const tagsHtml = rec.ings.map(ing => {
       const isHave = rec.have.includes(ing);
@@ -1128,7 +1087,6 @@ function quickAddShopFromRecipe(name) {
   render();
 }
 
-// --- COOK DEDUCT MODAL ---
 function openDeductModal(recipeName) {
   const rec = RECIPES.find(r => r.name === recipeName);
   if (!rec) return;
@@ -1242,7 +1200,6 @@ function applyDeduction() {
   }
 }
 
-// --- TAB 3: SHOPPING LIST ---
 function renderShopping(main) {
   const checkedCount = state.shopping.filter(s => s.checked).length;
   const listHtml = state.shopping.length === 0
@@ -1315,7 +1272,6 @@ function bulkMoveToFridge() {
   render();
 }
 
-// --- TAB 4: SHARE & BACKUP ---
 function renderShare(main) {
   main.innerHTML = `
     <div class="panel-card">
@@ -1383,7 +1339,6 @@ function fallbackCopy(text, msg) {
   showToast(msg);
 }
 
-// Utilities
 function openModal(id) { document.getElementById(id).classList.add('open'); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 function escapeHtml(str) {
@@ -1398,7 +1353,6 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
 }
 
-// Initial Render
 render();
 </script>
 </body>

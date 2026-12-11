@@ -1,0 +1,19 @@
+{
+  "name": "우리집 냉장고 파먹기",
+  "short_name": "냉장고파먹기",
+  "description": "부부 공유 냉장고 식재료 관리 및 파먹기 레시피 앱",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f4f6",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
