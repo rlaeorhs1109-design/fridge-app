@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="냉장고파먹기" />
-  <title>우리집 냉장고 파먹기</title>
+  <title>우리집 냉장고 파먹기 (v2)</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" />
@@ -60,6 +60,15 @@
       gap: 6px;
       color: var(--text);
     }
+    .ver-pill {
+      font-size: 10px;
+      font-weight: 800;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 2px 6px;
+      border-radius: 8px;
+    }
     .header-right {
       display: flex;
       align-items: center;
@@ -95,6 +104,43 @@
       margin: 0 auto;
       padding: 12px 14px;
     }
+    .urgent-alert-banner {
+      background: linear-gradient(135deg, #fef2f2 0%, #fffbeb 100%);
+      border: 1.5px solid #fca5a5;
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .urgent-alert-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #b91c1c;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .urgent-alert-items {
+      font-size: 12px;
+      color: #7f1d1d;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+    .urgent-filter-btn {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
     .pills {
       display: flex;
       gap: 6px;
@@ -104,7 +150,7 @@
     }
     .pills::-webkit-scrollbar { display: none; }
     .pill {
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: 20px;
       border: 1px solid var(--border);
       background: #fff;
@@ -119,6 +165,11 @@
       color: #fff;
       border-color: var(--text);
     }
+    .pill.urgent-pill.active {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #fff;
+    }
     .summary-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -131,14 +182,61 @@
       padding: 10px 8px;
       text-align: center;
       border: 1px solid var(--border);
+      cursor: pointer;
     }
     .sum-num { font-size: 17px; font-weight: 800; }
     .sum-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .action-row {
       display: flex;
       gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sort-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sort-select {
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .tap-edit-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .scan-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
       margin-bottom: 12px;
     }
+    .scan-btn {
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid #a7f3d0;
+      background: #ecfdf5;
+      color: #047857;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .scan-btn.smart {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+    .scan-btn:active { transform: scale(0.98); }
     .search-input {
       flex: 1;
       padding: 10px 12px;
@@ -168,9 +266,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
-    .item-left { flex: 1; min-width: 0; }
+    .item-card.card-urgent {
+      border-color: #fca5a5;
+      background: #fffafa;
+    }
+    .item-card.card-soon {
+      border-color: #fcd34d;
+    }
+    .item-left {
+      flex: 1;
+      min-width: 0;
+    }
     .item-top {
       display: flex;
       align-items: center;
@@ -178,13 +286,34 @@
       flex-wrap: wrap;
     }
     .item-name { font-size: 15px; font-weight: 700; color: var(--text); }
+    .pencil-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: #111827;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pencil-btn:active {
+      background: #e5e7eb;
+      transform: scale(0.95);
+    }
     .badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
-    .badge-loc { background: #f3f4f6; color: #4b5563; }
+    .badge-loc-cold { background: #e0f2fe; color: #0369a1; }
+    .badge-loc-frozen { background: #ede9fe; color: #5b21b6; }
+    .badge-loc-room { background: #fef3c7; color: #92400e; }
     .badge-ok { background: #ecfdf5; color: #059669; }
     .badge-soon { background: #fffbeb; color: #d97706; }
     .badge-urgent { background: #fef2f2; color: #dc2626; }
     .item-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    .qty-ctrl { display: flex; align-items: center; gap: 6px; }
+    .qty-ctrl { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .q-btn {
       width: 30px; height: 30px; border-radius: 8px;
       border: 1px solid var(--border); background: #f9fafb;
@@ -192,10 +321,10 @@
       display: flex; align-items: center; justify-content: center;
     }
     .q-btn:active { background: #e5e7eb; }
-    .q-val { min-width: 38px; text-align: center; font-size: 14px; font-weight: 700; }
+    .q-val { min-width: 34px; text-align: center; font-size: 13px; font-weight: 700; }
     .status-pill-btn {
-      padding: 6px 10px; border-radius: 20px; border: none;
-      font-size: 12px; font-weight: 700; cursor: pointer;
+      padding: 6px 9px; border-radius: 20px; border: none;
+      font-size: 11px; font-weight: 700; cursor: pointer;
     }
     .st-full { background: #dcfce7; color: #166534; }
     .st-half { background: #fef3c7; color: #92400e; }
@@ -253,6 +382,7 @@
       font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 8px;
     }
     .btn-primary { background: var(--primary); color: #fff; }
+    .btn-blue { background: #2563eb; color: #fff; }
     .btn-kakao { background: #fee500; color: #191919; }
     .btn-dark { background: #1f2937; color: #fff; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
@@ -286,16 +416,16 @@
       font-weight: 800; padding: 1px 5px; border-radius: 10px;
     }
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
       display: none; align-items: flex-end; justify-content: center; z-index: 200;
     }
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
       background: #fff; width: 100%; max-width: 600px;
-      border-radius: 20px 20px 0 0; padding: 20px 16px calc(20px + var(--safe-bottom));
-      max-height: 85vh; overflow-y: auto;
+      border-radius: 20px 20px 0 0; padding: 20px 16px calc(22px + var(--safe-bottom));
+      max-height: 88vh; overflow-y: auto;
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .modal-title { font-size: 17px; font-weight: 800; margin: 0; }
     .close-x { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--muted); }
     .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
@@ -305,9 +435,9 @@
     }
     .form-group { margin-bottom: 12px; }
     .form-label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
-    .form-input {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); font-size: 14px; background: #fff;
+    .form-input, .form-select {
+      width: 100%; padding: 9px 11px; border-radius: 10px;
+      border: 1px solid var(--border); font-size: 13px; background: #fff;
     }
     .seg-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .seg-btn {
@@ -315,6 +445,24 @@
       background: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .seg-btn.active { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+    .preview-thumb {
+      width: 100%; max-height: 160px; object-fit: contain;
+      border-radius: 12px; background: #f9fafb; border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .draft-row {
+      background: #f9fafb; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px; margin-bottom: 8px;
+    }
+    .draft-row-top {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+    }
+    .draft-row-grid {
+      display: grid; grid-template-columns: 1fr 0.7fr 0.7fr; gap: 6px; margin-bottom: 6px;
+    }
+    .draft-hint {
+      font-size: 11px; color: var(--muted); margin-top: 4px;
+    }
     .toast {
       position: fixed; top: calc(68px + var(--safe-top)); left: 50%; transform: translateX(-50%);
       background: rgba(17, 24, 39, 0.92); color: #fff; padding: 10px 16px;
@@ -327,7 +475,7 @@
 <body>
 
   <header class="header">
-    <div class="header-title">🧊 우리집 냉장고</div>
+    <div class="header-title">🧊 우리집 냉장고 <span class="ver-pill">v2</span></div>
     <div class="header-right">
       <button class="sync-chip" id="headerSyncChip" onclick="switchTab('share')">⚪ 공유 미연결</button>
       <button class="install-btn" id="installBtn" onclick="handleInstallClick()">📲 설치</button>
@@ -358,14 +506,16 @@
     </button>
   </nav>
 
-  <!-- Add Item Modal -->
+  <input type="file" id="receiptFileInput" accept="image/*" capture="environment" style="display:none;" onchange="handleScanFile('receipt', this)" />
+  <input type="file" id="smartFileInput" accept="image/*" capture="environment" style="display:none;" onchange="handleScanFile('smart', this)" />
+
   <div class="modal-backdrop" id="addModal">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h3 class="modal-title">식재료 등록</h3>
+        <h3 class="modal-title" id="itemModalTitle">식재료 등록</h3>
         <button class="close-x" onclick="closeModal('addModal')">✕</button>
       </div>
-      <div class="form-group">
+      <div class="form-group" id="quickChipsGroup">
         <span class="form-label">자주 쓰는 재료 빠른 선택</span>
         <div class="quick-chips" id="quickChips"></div>
       </div>
@@ -374,7 +524,7 @@
         <input type="text" class="form-input" id="inName" placeholder="예: 삼겹살, 두부, 대파" />
       </div>
       <div class="form-group">
-        <span class="form-label">보관 위치</span>
+        <span class="form-label">보관 위치 (냉장 ↔ 냉동 ↔ 실온 변경 가능)</span>
         <div class="seg-row" id="locSeg">
           <button type="button" class="seg-btn active" data-val="냉장" onclick="selectSeg('locSeg', this)">❄️ 냉장</button>
           <button type="button" class="seg-btn" data-val="냉동" onclick="selectSeg('locSeg', this)">🧊 냉동</button>
@@ -405,13 +555,40 @@
       </div>
       <div class="form-group">
         <label class="form-label">소비기한 (선택)</label>
-        <input type="date" class="form-input" id="inExpiry" />
+        <div style="display:flex; gap:6px; align-items:center;">
+          <input type="date" class="form-input" id="inExpiry" style="flex:1;" />
+          <button type="button" class="q-chip" style="padding:9px 10px; border-radius:10px;" onclick="document.getElementById('inExpiry').value=''">기한없음</button>
+        </div>
+        <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;">
+          <button type="button" class="q-chip" onclick="setModalExpiryOffset(3)">+3일</button>
+          <button type="button" class="q-chip" onclick="setModalExpiryOffset(7)">+7일</button>
+          <button type="button" class="q-chip" onclick="setModalExpiryOffset(14)">+2주</button>
+          <button type="button" class="q-chip" onclick="setModalExpiryOffset(30)">+1개월(냉동)</button>
+        </div>
       </div>
-      <button class="full-btn btn-primary" style="margin-top:6px;" onclick="saveNewItem()">냉장고에 넣기</button>
+      <button class="full-btn btn-primary" id="itemModalSubmitBtn" style="margin-top:6px;" onclick="saveNewItem()">냉장고에 넣기</button>
+      <button class="full-btn btn-danger-outline" id="itemModalDeleteBtn" style="display:none; margin-bottom:0;" onclick="deleteEditingItem()">🗑️ 이 식재료 삭제하기</button>
     </div>
   </div>
 
-  <!-- Cook Deduct Modal -->
+  <div class="modal-backdrop" id="visionModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title" id="visionModalTitle">📸 인식 결과 확인 및 입고</h3>
+        <button class="close-x" onclick="closeModal('visionModal')">✕</button>
+      </div>
+      <img id="visionPreviewImg" class="preview-thumb" alt="촬영 미리보기" />
+      <p class="panel-desc" id="visionGuideText" style="margin-bottom:10px;">
+        인식된 품목과 냉장/냉동/실온 분류를 확인하세요. 이상 없으면 <strong>일괄 입고</strong>, 수정할 부분이 있으면 고친 뒤 <strong>일괄 입고</strong>를 누르세요.
+      </p>
+      <div id="visionDraftList"></div>
+      <div style="display:grid; grid-template-columns: 1fr 1.5fr; gap:8px; margin-top:12px;">
+        <button type="button" class="full-btn btn-outline" style="margin-bottom:0;" onclick="addManualDraftRow()">+ 품목 추가</button>
+        <button type="button" class="full-btn btn-primary" style="margin-bottom:0;" onclick="bulkImportVisionDrafts()">📥 일괄 입고</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="deductModal">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -424,7 +601,6 @@
     </div>
   </div>
 
-  <!-- Install Guide Modal -->
   <div class="modal-backdrop" id="installModal">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -443,11 +619,12 @@
   </div>
 
 <script>
-// 1. PWA Service Worker & Apple Icon
 (function initPWA() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js').then((reg) => {
+        reg.update().catch(() => {});
+      }).catch(() => {});
     });
   }
   try {
@@ -481,9 +658,9 @@ function handleInstallClick() {
   }
 }
 
-// 2. Storage & Realtime Cloud Sync Config
 const MASTER_KEY = 'fridge_master_data_v1';
 const SYNC_CFG_KEY = 'fridge_sync_config_v1';
+const AI_CFG_KEY = 'fridge_ai_config_v1';
 const APP_SCHEMA_VERSION = 3;
 const DEVICE_ID = 'dev_' + Math.random().toString(36).slice(2, 10);
 
@@ -573,8 +750,23 @@ function saveSyncConfig(cfg) {
   updateSyncHeader();
 }
 
+function loadAiConfig() {
+  try {
+    const raw = localStorage.getItem(AI_CFG_KEY);
+    return raw ? JSON.parse(raw) : { apiKey: '', model: 'gemini-2.5-flash' };
+  } catch (e) {
+    return { apiKey: '', model: 'gemini-2.5-flash' };
+  }
+}
+
+function saveAiConfig(cfg) {
+  aiCfg = cfg;
+  localStorage.setItem(AI_CFG_KEY, JSON.stringify(cfg));
+}
+
 let state = loadState();
 let syncCfg = loadSyncConfig();
+let aiCfg = loadAiConfig();
 let recipeCache = null;
 let eventSource = null;
 let isSyncConnected = false;
@@ -718,7 +910,6 @@ window.addEventListener('online', () => {
   }
 });
 
-// Check URL One-Time Room Invite (#join=...)
 (function checkUrlInvite() {
   if (location.hash && location.hash.startsWith('#join=')) {
     try {
@@ -737,7 +928,240 @@ window.addEventListener('online', () => {
   }
 })();
 
-// 3. 45 Korean Home Recipes Database
+let visionDrafts = [];
+let activeScanKind = 'receipt';
+
+function triggerScan(kind) {
+  activeScanKind = kind;
+  const input = document.getElementById(kind === 'receipt' ? 'receiptFileInput' : 'smartFileInput');
+  input.value = '';
+  input.click();
+}
+
+function compressImageToBase64(file, maxDim = 1280, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width;
+        let h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w >= h) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+        }
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const cctx = c.getContext('2d');
+        cctx.drawImage(img, 0, 0, w, h);
+        const dataUrl = c.toDataURL('image/jpeg', quality);
+        resolve({
+          dataUrl,
+          base64: dataUrl.split(',')[1],
+          mimeType: 'image/jpeg'
+        });
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function guessLocalStorageFromName(name) {
+  const n = String(name || '');
+  if (/냉동|아이스|만두|피자|치킨|돈까스|핫도그|고등어|꽃게|새우|오징어|멸치|청국장|술빵|나물|취나물|고사리|시래기|도라지|콩나물무침/.test(n)) {
+    return '냉동';
+  }
+  if (/쌀|라면|과자|시리얼|식용유|참기름|들기름|간장|고추장|된장|설탕|소금|밀가루|부침가루|케첩|마요네즈|머스타드|통조림|캔|양파|감자|고구마|마늘|귤|사과/.test(n)) {
+    return '실온';
+  }
+  return '냉장';
+}
+
+async function analyzeWithGemini(base64, mimeType, kind) {
+  const apiKey = (aiCfg.apiKey || '').trim();
+  if (!apiKey) throw new Error('NO_API_KEY');
+  const model = (aiCfg.model || 'gemini-2.5-flash').trim();
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+  const promptText = kind === 'receipt'
+    ? [
+        '이 영수증 사진을 분석하여 실제 식재료/식품 품목만 추출해 주세요.',
+        '총액, 부가세, 포인트, 카드승인, 봉투, 비식품 생활잡화는 제외하세요.',
+        '각 품목의 보관 위치를 다음 중 하나로 분류하세요: "냉장", "냉동", "실온".',
+        '냉동식품(아이스크림, 냉동만두/피자/고기/해산물, 냉동나물 등)은 반드시 "냉동"으로 분류하세요.',
+        '각 품목에 대해 다음 필드를 가진 JSON 배열만 반환하세요:',
+        '[{"name":"품목명","loc":"냉장|냉동|실온","mode":"count|status","qty":1,"unit":"개","status":"full","expiryDays":7,"note":"비고"}]'
+      ].join('\n')
+    : [
+        '이 사진은 식재료, 밀키트/완조리 음식, 또는 시골에서 받아 삶아 얼린 나물반찬 등 식품 사진입니다.',
+        '사진 속 품목을 식별하고 보관 위치("냉장", "냉동", "실온")와 수량/상태를 제안해 주세요.',
+        '지퍼백/용기에 담긴 데친 나물반찬이나 냉동 보관용 식품처럼 보이면 loc를 "냉동"으로, 밀키트/반찬/유제품/육류/채소는 특성에 맞게 "냉장" 또는 "냉동"으로 분류하세요.',
+        '각 품목에 대해 다음 필드를 가진 JSON 배열만 반환하세요:',
+        '[{"name":"식별된 품목명","loc":"냉장|냉동|실온","mode":"count|status","qty":1,"unit":"개","status":"full","expiryDays":5,"note":"인식 특징(예: 삶아 얼린 나물, 밀키트 등)"}]'
+      ].join('\n');
+
+  const body = {
+    contents: [{ role: 'user', parts: [{ text: promptText }, { inlineData: { mimeType, data: base64 } }] }],
+    generationConfig: { responseMimeType: 'application/json', temperature: 0.2 }
+  };
+
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  if (!res.ok) {
+    const errTxt = await res.text().catch(() => '');
+    throw new Error(`API_${res.status}: ${errTxt.slice(0, 120)}`);
+  }
+  const json = await res.json();
+  const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+  const cleaned = rawText.replace(/```json|```/gi, '').trim();
+  const parsed = JSON.parse(cleaned);
+  return Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : []);
+}
+
+function normalizeDrafts(rawList, kind) {
+  return rawList.map((row, idx) => {
+    const name = String(row.name || '').trim() || `인식품목 ${idx + 1}`;
+    let loc = row.loc;
+    if (!['냉장', '냉동', '실온'].includes(loc)) loc = guessLocalStorageFromName(name);
+    const mode = row.mode === 'status' ? 'status' : 'count';
+    const qty = Math.max(0.5, Number(row.qty) || 1);
+    const unit = String(row.unit || '개').trim() || '개';
+    const status = ['full', 'half', 'low'].includes(row.status) ? row.status : 'full';
+    const days = Number(row.expiryDays);
+    const expiry = (!isNaN(days) && days > 0) ? offsetDate(Math.min(365, Math.round(days))) : offsetDate(loc === '냉동' ? 30 : 5);
+    const note = String(row.note || (kind === 'receipt' ? '영수증 인식' : '카메라 인식')).trim();
+    return { id: 'dr_' + Date.now() + '_' + idx, selected: true, name, loc, mode, qty, unit, status, expiry, note };
+  });
+}
+
+async function handleScanFile(kind, inputEl) {
+  const file = inputEl.files && inputEl.files[0];
+  if (!file) return;
+  showToast('📷 사진 처리 및 AI 분석 중...');
+  let compressed;
+  try {
+    compressed = await compressImageToBase64(file);
+  } catch (e) {
+    alert('이미지를 불러오는 중 오류가 발생했습니다.');
+    return;
+  }
+  document.getElementById('visionPreviewImg').src = compressed.dataUrl;
+  document.getElementById('visionModalTitle').textContent =
+    kind === 'receipt' ? '🧾 영수증 냉장/냉동 분류 확인' : '📷 식재료·밀키트·나물 인식 확인';
+
+  try {
+    const rawItems = await analyzeWithGemini(compressed.base64, compressed.mimeType, kind);
+    visionDrafts = normalizeDrafts(rawItems, kind);
+    if (visionDrafts.length === 0) {
+      visionDrafts = normalizeDrafts([
+        { name: kind === 'receipt' ? '영수증 품목' : '냉동 나물반찬', loc: kind === 'receipt' ? '냉장' : '냉동', qty: 1, unit: '개', expiryDays: 7, note: '직접 확인 필요' }
+      ], kind);
+    }
+    document.getElementById('visionGuideText').innerHTML =
+      `총 <strong>${visionDrafts.length}개</strong> 항목을 인식했습니다. 이상 없으면 <strong>일괄 입고</strong>, 수정할 부분이 있으면 고친 뒤 <strong>일괄 입고</strong>를 누르세요.`;
+    renderVisionDrafts();
+    openModal('visionModal');
+  } catch (err) {
+    const isNoKey = err && err.message === 'NO_API_KEY';
+    visionDrafts = normalizeDrafts([
+      {
+        name: kind === 'receipt' ? '장보기 품목(직접입력)' : '삶아 얼린 나물반찬',
+        loc: kind === 'receipt' ? '냉장' : '냉동',
+        qty: 1,
+        unit: kind === 'receipt' ? '개' : '봉',
+        expiryDays: kind === 'receipt' ? 5 : 30,
+        note: isNoKey ? 'Gemini API 키 미설정 → 직접 입력/수정 후 일괄 입고' : 'AI 응답 확인 필요 → 직접 수정 후 일괄 입고'
+      }
+    ], kind);
+    document.getElementById('visionGuideText').innerHTML = isNoKey
+      ? '브라우저 <code>실시간 공유</code> 탭 아래 <strong>Gemini API 키</strong>를 저장하면 자동 인식됩니다. 지금은 아래에서 품목명·보관위치·소비기한을 입력해 <strong>일괄 입고</strong>할 수 있습니다.'
+      : `자동 분석 중 오류가 발생했습니다(${escapeHtml(String(err.message || err))}). 아래에서 확인·수정 후 <strong>일괄 입고</strong>해 주세요.`;
+    renderVisionDrafts();
+    openModal('visionModal');
+  }
+}
+
+function renderVisionDrafts() {
+  const box = document.getElementById('visionDraftList');
+  if (!visionDrafts.length) {
+    box.innerHTML = `<div class="panel-card" style="text-align:center; color:var(--muted);">인식된 항목이 없습니다. '+ 품목 추가'를 눌러 추가하세요.</div>`;
+    return;
+  }
+  box.innerHTML = visionDrafts.map((d, idx) => `
+    <div class="draft-row">
+      <div class="draft-row-top">
+        <input type="checkbox" class="shop-chk" ${d.selected ? 'checked' : ''} onchange="visionDrafts[${idx}].selected = this.checked" />
+        <input type="text" class="form-input" style="flex:1; font-weight:700;" value="${escapeHtml(d.name)}" oninput="visionDrafts[${idx}].name = this.value" placeholder="품목명" />
+        <button type="button" class="q-btn" style="border:none; background:none; color:var(--danger);" onclick="removeVisionDraft(${idx})">✕</button>
+      </div>
+      <div class="draft-row-grid">
+        <select class="form-select" onchange="visionDrafts[${idx}].loc = this.value">
+          <option value="냉장" ${d.loc === '냉장' ? 'selected' : ''}>❄️ 냉장</option>
+          <option value="냉동" ${d.loc === '냉동' ? 'selected' : ''}>🧊 냉동</option>
+          <option value="실온" ${d.loc === '실온' ? 'selected' : ''}>🧺 실온</option>
+        </select>
+        <input type="number" class="form-input" step="0.5" min="0.5" value="${d.qty}" oninput="visionDrafts[${idx}].qty = parseFloat(this.value) || 1" />
+        <input type="text" class="form-input" value="${escapeHtml(d.unit)}" oninput="visionDrafts[${idx}].unit = this.value" placeholder="단위" />
+      </div>
+      <div style="display:flex; align-items:center; gap:6px; margin-top:6px;">
+        <span style="font-size:11px; color:var(--muted); white-space:nowrap;">소비기한:</span>
+        <input type="date" class="form-input" style="padding:5px 8px; font-size:12px;" value="${escapeHtml(d.expiry || '')}" onchange="visionDrafts[${idx}].expiry = this.value" />
+      </div>
+      <div class="draft-hint">📌 ${escapeHtml(d.note || '')}</div>
+    </div>
+  `).join('');
+}
+
+function addManualDraftRow() {
+  visionDrafts.push({
+    id: 'dr_' + Date.now(), selected: true, name: '', loc: '냉장', mode: 'count',
+    qty: 1, unit: '개', status: 'full', expiry: offsetDate(5), note: '직접 추가'
+  });
+  renderVisionDrafts();
+}
+
+function removeVisionDraft(idx) {
+  visionDrafts.splice(idx, 1);
+  renderVisionDrafts();
+}
+
+function bulkImportVisionDrafts() {
+  const targets = visionDrafts.filter(d => d.selected && String(d.name || '').trim());
+  if (!targets.length) {
+    alert('입고할 품목에 체크하고 품목명을 입력해 주세요.');
+    return;
+  }
+  targets.forEach((d, i) => {
+    state.items.unshift({
+      id: 'it_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 5),
+      name: d.name.trim(),
+      loc: ['냉장', '냉동', '실온'].includes(d.loc) ? d.loc : '냉장',
+      mode: d.mode || 'count',
+      qty: parseFloat(d.qty) || 1,
+      unit: (d.unit || '개').trim() || '개',
+      status: d.status || 'full',
+      expiry: d.expiry || ''
+    });
+  });
+  saveState();
+  closeModal('visionModal');
+  visionDrafts = [];
+  showToast(`📥 ${targets.length}개 품목이 냉장고에 일괄 입고되었습니다!`);
+  render();
+}
+
 const RECIPES = [
   { name: '돼지고기 김치찌개', cat: '찌개·국', ings: ['김치', '삼겹살', '두부', '대파', '양파'], steps: '냄비에 삼겹살과 김치를 볶다가 물을 붓고 끓입니다. 양파, 두부, 대파를 넣고 다진마늘·국간장으로 간을 맞춥니다.' },
   { name: '참치 김치찌개', cat: '찌개·국', ings: ['김치', '참치캔', '두부', '대파', '양파'], steps: '김치를 참기름에 볶은 뒤 물을 붓고 끓이다 참치캔과 두부, 대파를 넣어 한소끔 더 끓입니다.' },
@@ -788,9 +1212,11 @@ const RECIPES = [
 
 let currentTab = 'fridge';
 let fridgeFilter = '전체';
+let fridgeSort = 'expiry';
 let searchQuery = '';
 let recipeCat = '전체';
 let deductDraft = [];
+let editingItemId = null;
 
 function switchTab(tab) {
   currentTab = tab;
@@ -811,15 +1237,32 @@ function updateShopBadge() {
   }
 }
 
-function getExpiryInfo(expiry) {
-  if (!expiry) return { label: '', cls: '' };
+function getExpiryDiffDays(expiry) {
+  if (!expiry) return null;
   const today = new Date(); today.setHours(0,0,0,0);
   const target = new Date(expiry); target.setHours(0,0,0,0);
-  const diff = Math.round((target - today) / 86400000);
-  if (diff < 0) return { label: `기한지남(${Math.abs(diff)}일)`, cls: 'badge-urgent' };
-  if (diff <= 2) return { label: diff === 0 ? '오늘까지' : `D-${diff} 긴급`, cls: 'badge-urgent' };
-  if (diff <= 5) return { label: `D-${diff} 임박`, cls: 'badge-soon' };
-  return { label: `D-${diff} 여유`, cls: 'badge-ok' };
+  if (isNaN(target.getTime())) return null;
+  return Math.round((target - today) / 86400000);
+}
+
+function getExpiryInfo(expiry) {
+  const diff = getExpiryDiffDays(expiry);
+  if (diff === null) return { label: '', cls: '', diff: 9999 };
+  if (diff < 0) return { label: `기한지남(${Math.abs(diff)}일)`, cls: 'badge-urgent', diff };
+  if (diff <= 2) return { label: diff === 0 ? '오늘까지' : `D-${diff} 긴급`, cls: 'badge-urgent', diff };
+  if (diff <= 5) return { label: `D-${diff} 임박`, cls: 'badge-soon', diff };
+  return { label: `D-${diff} 여유`, cls: 'badge-ok', diff };
+}
+
+function isUrgentOrSoonItem(it) {
+  const info = getExpiryInfo(it.expiry);
+  return info.cls === 'badge-urgent' || info.cls === 'badge-soon' || (it.mode === 'status' && it.status === 'low');
+}
+
+function getLocBadgeClass(loc) {
+  if (loc === '냉동') return 'badge-loc-frozen';
+  if (loc === '실온') return 'badge-loc-room';
+  return 'badge-loc-cold';
 }
 
 function render() {
@@ -832,37 +1275,74 @@ function render() {
   else if (currentTab === 'share') renderShare(main);
 }
 
-// --- TAB 1: FRIDGE ---
 function renderFridge(main) {
   const total = state.items.length;
-  const urgentCount = state.items.filter(it => {
+  const urgentItems = state.items.filter(it => {
     const info = getExpiryInfo(it.expiry);
-    return info.cls === 'badge-urgent' || info.cls === 'badge-soon' || (it.mode === 'status' && it.status === 'low');
-  }).length;
+    return info.cls === 'badge-urgent' || info.cls === 'badge-soon';
+  }).sort((a, b) => getExpiryInfo(a.expiry).diff - getExpiryInfo(b.expiry).diff);
+
+  const urgentOrLowCount = state.items.filter(isUrgentOrSoonItem).length;
   const shopCount = state.shopping.filter(s => !s.checked).length;
 
-  const filtered = state.items.filter(it => {
-    const matchLoc = fridgeFilter === '전체' || it.loc === fridgeFilter;
+  let filtered = state.items.filter(it => {
+    const matchLoc =
+      fridgeFilter === '전체' ? true :
+      fridgeFilter === '임박·부족' ? isUrgentOrSoonItem(it) :
+      it.loc === fridgeFilter;
     const matchSearch = !searchQuery || it.name.toLowerCase().includes(searchQuery.toLowerCase());
     return matchLoc && matchSearch;
   });
+
+  if (fridgeSort === 'expiry') {
+    filtered = [...filtered].sort((a, b) => {
+      const da = getExpiryInfo(a.expiry).diff;
+      const db = getExpiryInfo(b.expiry).diff;
+      if (da !== db) return da - db;
+      const aLow = (a.mode === 'status' && a.status === 'low') ? 0 : 1;
+      const bLow = (b.mode === 'status' && b.status === 'low') ? 0 : 1;
+      return aLow - bLow;
+    });
+  } else if (fridgeSort === 'name') {
+    filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+  }
+
+  let urgentBannerHtml = '';
+  if (urgentItems.length > 0) {
+    const topNames = urgentItems.slice(0, 4).map(it => {
+      const info = getExpiryInfo(it.expiry);
+      return `${escapeHtml(it.name)}(${info.label})`;
+    }).join(', ');
+    const extraTxt = urgentItems.length > 4 ? ` 외 ${urgentItems.length - 4}개` : '';
+    urgentBannerHtml = `
+      <div class="urgent-alert-banner">
+        <div>
+          <div class="urgent-alert-title">⏰ 소비기한 임박·경과 알림 (${urgentItems.length}개)</div>
+          <div class="urgent-alert-items">${topNames}${extraTxt}</div>
+        </div>
+        <button type="button" class="urgent-filter-btn" onclick="setFridgeFilter('${fridgeFilter === '임박·부족' ? '전체' : '임박·부족'}')">
+          ${fridgeFilter === '임박·부족' ? '전체보기' : '임박만 보기'}
+        </button>
+      </div>`;
+  }
 
   let listHtml = '';
   if (filtered.length === 0) {
     listHtml = `<div class="panel-card" style="text-align:center; padding:36px 16px; color:var(--muted);">
       <div style="font-size:32px; margin-bottom:8px;">🥬</div>
-      <div>표시할 식재료가 없습니다.<br/>우측 상단 <strong>[+ 재료 추가]</strong>로 등록해 보세요!</div>
+      <div>표시할 식재료가 없습니다.<br/><strong>[+ 재료 추가]</strong> 또는 <strong>[영수증·카메라 스캔]</strong>으로 등록해 보세요!</div>
     </div>`;
   } else {
     listHtml = filtered.map(it => {
       const exp = getExpiryInfo(it.expiry);
+      const cardUrgentCls = exp.cls === 'badge-urgent' ? 'card-urgent' : (exp.cls === 'badge-soon' ? 'card-soon' : '');
       let ctrlHtml = '';
       if (it.mode === 'count') {
         ctrlHtml = `
           <div class="qty-ctrl">
-            <button class="q-btn" onclick="changeQty('${it.id}', -1)">−</button>
+            <button type="button" class="q-btn" onclick="changeQty('${it.id}', -1)">−</button>
             <span class="q-val">${it.qty}${it.unit}</span>
-            <button class="q-btn" onclick="changeQty('${it.id}', 1)">+</button>
+            <button type="button" class="q-btn" onclick="changeQty('${it.id}', 1)">+</button>
           </div>`;
       } else {
         const stMap = {
@@ -873,45 +1353,63 @@ function renderFridge(main) {
         const cur = stMap[it.status] || stMap.full;
         ctrlHtml = `
           <div class="qty-ctrl">
-            <button class="status-pill-btn ${cur.cls}" onclick="cycleStatus('${it.id}')">${cur.txt}</button>
-            <button class="q-btn" title="다 씀 처리" onclick="consumeAll('${it.id}')">✓</button>
+            <button type="button" class="status-pill-btn ${cur.cls}" onclick="cycleStatus('${it.id}')">${cur.txt}</button>
+            <button type="button" class="q-btn" title="다 씀 처리" onclick="consumeAll('${it.id}')">✓</button>
           </div>`;
       }
+      const metaText = it.expiry
+        ? `소비기한: ${it.expiry}`
+        : '상시 보관';
       return `
-        <div class="item-card">
+        <div class="item-card ${cardUrgentCls}">
           <div class="item-left">
             <div class="item-top">
-              <span class="badge badge-loc">${it.loc}</span>
+              <span class="badge ${getLocBadgeClass(it.loc)}">${it.loc}</span>
               <span class="item-name">${escapeHtml(it.name)}</span>
               ${exp.label ? `<span class="badge ${exp.cls}">${exp.label}</span>` : ''}
             </div>
-            <div class="item-meta">${it.mode === 'status' ? '터치하여 잔량 상태 변경' : (it.expiry ? '소비기한: ' + it.expiry : '상시 보관 품목')}</div>
+            <div class="item-meta">${metaText}</div>
           </div>
+          <button type="button" class="pencil-btn" title="이름·보관위치·소비기한 수정" onclick="openEditModal('${it.id}')">✏️</button>
           ${ctrlHtml}
         </div>`;
     }).join('');
   }
 
   main.innerHTML = `
+    ${urgentBannerHtml}
     <div class="summary-bar">
-      <div class="sum-box"><div class="sum-num">${total}개</div><div class="sum-lbl">보유 식재료</div></div>
-      <div class="sum-box"><div class="sum-num" style="color:var(--danger);">${urgentCount}개</div><div class="sum-lbl">임박·부족</div></div>
-      <div class="sum-box"><div class="sum-num" style="color:var(--info);">${shopCount}개</div><div class="sum-lbl">장볼 품목</div></div>
+      <div class="sum-box" onclick="setFridgeFilter('전체')"><div class="sum-num">${total}개</div><div class="sum-lbl">보유 식재료</div></div>
+      <div class="sum-box" onclick="setFridgeFilter('임박·부족')"><div class="sum-num" style="color:var(--danger);">${urgentOrLowCount}개</div><div class="sum-lbl">임박·부족</div></div>
+      <div class="sum-box" onclick="switchTab('shop')"><div class="sum-num" style="color:var(--info);">${shopCount}개</div><div class="sum-lbl">장볼 품목</div></div>
+    </div>
+    <div class="scan-row">
+      <button type="button" class="scan-btn" onclick="triggerScan('receipt')">🧾 영수증 냉장/냉동 스캔</button>
+      <button type="button" class="scan-btn smart" onclick="triggerScan('smart')">📷 식재료·밀키트·나물 인식</button>
     </div>
     <div class="pills">
-      ${['전체', '냉장', '냉동', '실온'].map(loc => `
-        <button class="pill ${fridgeFilter === loc ? 'active' : ''}" onclick="setFridgeFilter('${loc}')">${loc}</button>
+      ${['전체', '임박·부족', '냉장', '냉동', '실온'].map(loc => `
+        <button type="button" class="pill ${loc === '임박·부족' ? 'urgent-pill' : ''} ${fridgeFilter === loc ? 'active' : ''}" onclick="setFridgeFilter('${loc}')">${loc}</button>
       `).join('')}
     </div>
     <div class="action-row">
-      <input type="text" class="search-input" placeholder="🔍 재료 검색 (예: 두부, 삼겹살)" value="${escapeHtml(searchQuery)}" oninput="onSearchInput(this.value)" />
-      <button class="add-main-btn" onclick="openAddModal()">+ 재료 추가</button>
+      <input type="text" class="search-input" placeholder="🔍 재료 검색 (예: 두부, 고등어)" value="${escapeHtml(searchQuery)}" oninput="onSearchInput(this.value)" />
+      <button type="button" class="add-main-btn" onclick="openAddModal()">+ 재료 추가</button>
+    </div>
+    <div class="sort-bar">
+      <span class="tap-edit-hint">💡 ✏️ 버튼을 누르면 이름·냉장/냉동·소비기한 수정</span>
+      <select class="sort-select" onchange="setFridgeSort(this.value)">
+        <option value="expiry" ${fridgeSort === 'expiry' ? 'selected' : ''}>⏰ 소비기한 임박순</option>
+        <option value="recent" ${fridgeSort === 'recent' ? 'selected' : ''}>🆕 최근 등록순</option>
+        <option value="name" ${fridgeSort === 'name' ? 'selected' : ''}>🔤 가나다순</option>
+      </select>
     </div>
     ${listHtml}
   `;
 }
 
 function setFridgeFilter(loc) { fridgeFilter = loc; render(); }
+function setFridgeSort(sort) { fridgeSort = sort; render(); }
 function onSearchInput(val) { searchQuery = val; render(); }
 
 function changeQty(id, delta) {
@@ -964,6 +1462,12 @@ const QUICK_ITEMS = [
 ];
 
 function openAddModal() {
+  editingItemId = null;
+  document.getElementById('itemModalTitle').textContent = '식재료 등록';
+  document.getElementById('itemModalSubmitBtn').textContent = '냉장고에 넣기';
+  document.getElementById('itemModalDeleteBtn').style.display = 'none';
+  document.getElementById('quickChipsGroup').style.display = 'block';
+
   document.getElementById('quickChips').innerHTML = QUICK_ITEMS.map((q, i) =>
     `<button type="button" class="q-chip" onclick="fillQuick(${i})">+ ${q.name}</button>`
   ).join('');
@@ -971,7 +1475,36 @@ function openAddModal() {
   document.getElementById('inQty').value = '1';
   document.getElementById('inUnit').value = '개';
   document.getElementById('inExpiry').value = '';
+  document.querySelectorAll('#locSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === '냉장'));
+  const countBtn = document.querySelector('#modeSeg .seg-btn[data-val="count"]');
+  if (countBtn) toggleModeSeg(countBtn);
+  document.querySelectorAll('#stSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === 'full'));
   openModal('addModal');
+}
+
+function openEditModal(id) {
+  const item = state.items.find(x => x.id === id);
+  if (!item) return;
+  editingItemId = id;
+  document.getElementById('itemModalTitle').textContent = '✏️ 식재료 정보 수정';
+  document.getElementById('itemModalSubmitBtn').textContent = '수정 내용 저장';
+  document.getElementById('itemModalDeleteBtn').style.display = 'block';
+  document.getElementById('quickChipsGroup').style.display = 'none';
+
+  document.getElementById('inName').value = item.name;
+  document.getElementById('inQty').value = item.qty;
+  document.getElementById('inUnit').value = item.unit;
+  document.getElementById('inExpiry').value = item.expiry || '';
+
+  document.querySelectorAll('#locSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === item.loc));
+  const modeBtn = document.querySelector(`#modeSeg .seg-btn[data-val="${item.mode || 'count'}"]`);
+  if (modeBtn) toggleModeSeg(modeBtn);
+  document.querySelectorAll('#stSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === (item.status || 'full')));
+  openModal('addModal');
+}
+
+function setModalExpiryOffset(days) {
+  document.getElementById('inExpiry').value = offsetDate(days);
 }
 
 function fillQuick(idx) {
@@ -1006,6 +1539,19 @@ function saveNewItem() {
   const status = document.querySelector('#stSeg .seg-btn.active').dataset.val;
   const expiry = document.getElementById('inExpiry').value;
 
+  if (editingItemId) {
+    const idx = state.items.findIndex(x => x.id === editingItemId);
+    if (idx !== -1) {
+      state.items[idx] = { ...state.items[idx], name, loc, mode, qty, unit, status, expiry };
+    }
+    editingItemId = null;
+    saveState();
+    closeModal('addModal');
+    showToast(`✅ '${name}' 정보가 수정되었습니다!`);
+    render();
+    return;
+  }
+
   state.items.unshift({ id: 'it_' + Date.now(), name, loc, mode, qty, unit, status, expiry });
   saveState();
   closeModal('addModal');
@@ -1013,7 +1559,20 @@ function saveNewItem() {
   render();
 }
 
-// --- TAB 2: RECIPES ---
+function deleteEditingItem() {
+  if (!editingItemId) return;
+  const idx = state.items.findIndex(x => x.id === editingItemId);
+  if (idx === -1) return;
+  const item = state.items[idx];
+  if (!confirm(`'${item.name}' 항목을 냉장고 목록에서 삭제할까요?`)) return;
+  state.items.splice(idx, 1);
+  editingItemId = null;
+  saveState();
+  closeModal('addModal');
+  showToast(`🗑️ '${item.name}' 삭제 완료`);
+  render();
+}
+
 function computeMatchedRecipes() {
   if (recipeCache) return recipeCache;
   const ownedNames = state.items.map(i => i.name.replace(/\s+/g, ''));
@@ -1051,7 +1610,7 @@ function renderRecipes(main) {
         <div class="rec-steps">${rec.steps}</div>
         <div class="rec-actions">
           <a class="btn-yt" href="${ytUrl}" target="_blank" rel="noopener">▶️ 유튜브 검색</a>
-          <button class="btn-cook" onclick="openDeductModal('${escapeHtml(rec.name)}')">🍳 요리 완료 · 재료 차감</button>
+          <button type="button" class="btn-cook" onclick="openDeductModal('${escapeHtml(rec.name)}')">🍳 요리 완료 · 재료 차감</button>
         </div>
       </div>`;
   }).join('');
@@ -1059,7 +1618,7 @@ function renderRecipes(main) {
   main.innerHTML = `
     <div class="pills">
       ${['전체', '찌개·국', '볶음·구이', '덮밥·면', '반찬·야식'].map(cat => `
-        <button class="pill ${recipeCat === cat ? 'active' : ''}" onclick="setRecipeCat('${cat}')">${cat}</button>
+        <button type="button" class="pill ${recipeCat === cat ? 'active' : ''}" onclick="setRecipeCat('${cat}')">${cat}</button>
       `).join('')}
     </div>
     <p style="font-size:12px; color:var(--muted); margin: 4px 0 10px 2px;">💡 빨간색 부족한 재료를 터치하면 장보기 리스트에 바로 담깁니다.</p>
@@ -1097,21 +1656,21 @@ function renderDeductList() {
   document.getElementById('deductList').innerHTML = deductDraft.map((d, idx) => {
     let ctrl = '';
     if (d.consumeAll) {
-      ctrl = `<button class="status-pill-btn st-low" onclick="toggleDraftAll(${idx})">🗑️ 다 씀 (해제)</button>`;
+      ctrl = `<button type="button" class="status-pill-btn st-low" onclick="toggleDraftAll(${idx})">🗑️ 다 씀 (해제)</button>`;
     } else if (d.mode === 'count') {
       ctrl = `
         <div class="qty-ctrl">
-          <button class="q-btn" onclick="adjDraftQty(${idx}, -0.5)">−</button>
+          <button type="button" class="q-btn" onclick="adjDraftQty(${idx}, -0.5)">−</button>
           <span class="q-val">${d.newQty}${d.unit}</span>
-          <button class="q-btn" onclick="adjDraftQty(${idx}, 0.5)">+</button>
-          <button class="q-btn" style="font-size:11px; width:auto; padding:0 7px;" onclick="toggleDraftAll(${idx})">다씀</button>
+          <button type="button" class="q-btn" onclick="adjDraftQty(${idx}, 0.5)">+</button>
+          <button type="button" class="q-btn" style="font-size:11px; width:auto; padding:0 7px;" onclick="toggleDraftAll(${idx})">다씀</button>
         </div>`;
     } else {
       const stLabels = { full: '🟢 넉넉함', half: '🟡 절반', low: '🔴 거의다씀' };
       ctrl = `
         <div class="qty-ctrl">
-          <button class="status-pill-btn st-${d.status}" onclick="cycleDraftStatus(${idx})">${stLabels[d.status]}</button>
-          <button class="q-btn" style="font-size:11px; width:auto; padding:0 7px;" onclick="toggleDraftAll(${idx})">다씀</button>
+          <button type="button" class="status-pill-btn st-${d.status}" onclick="cycleDraftStatus(${idx})">${stLabels[d.status]}</button>
+          <button type="button" class="q-btn" style="font-size:11px; width:auto; padding:0 7px;" onclick="toggleDraftAll(${idx})">다씀</button>
         </div>`;
     }
     return `
@@ -1174,7 +1733,6 @@ function applyDeduction() {
   }
 }
 
-// --- TAB 3: SHOPPING ---
 function renderShopping(main) {
   const checkedCount = state.shopping.filter(s => s.checked).length;
   const listHtml = state.shopping.length === 0
@@ -1185,16 +1743,16 @@ function renderShopping(main) {
           <input type="checkbox" class="shop-chk" ${s.checked ? 'checked' : ''} onclick="event.stopPropagation(); toggleShop('${s.id}')" />
           <span class="shop-name ${s.checked ? 'done' : ''}" style="font-size:15px; font-weight:700;">${escapeHtml(s.name)}</span>
         </div>
-        <button class="q-btn" style="border:none; background:none; color:var(--muted);" onclick="removeShop('${s.id}')">✕</button>
+        <button type="button" class="q-btn" style="border:none; background:none; color:var(--muted);" onclick="removeShop('${s.id}')">✕</button>
       </div>`).join('');
 
   main.innerHTML = `
     <div class="action-row">
       <input type="text" class="search-input" id="shopInput" placeholder="🛒 장볼 품목 입력 (예: 우유, 대파)" onkeydown="if(event.key==='Enter') handleAddShop()" />
-      <button class="add-main-btn" onclick="handleAddShop()">담기</button>
+      <button type="button" class="add-main-btn" onclick="handleAddShop()">담기</button>
     </div>
     ${listHtml}
-    ${checkedCount > 0 ? `<button class="bulk-move-btn" onclick="bulkMoveToFridge()">🧊 구매 완료한 ${checkedCount}개 품목 냉장고로 일괄 입고</button>` : ''}
+    ${checkedCount > 0 ? `<button type="button" class="bulk-move-btn" onclick="bulkMoveToFridge()">🧊 구매 완료한 ${checkedCount}개 품목 냉장고로 일괄 입고</button>` : ''}
   `;
 }
 
@@ -1241,9 +1799,9 @@ function bulkMoveToFridge() {
   render();
 }
 
-// --- TAB 4: REALTIME SYNC & BACKUP ---
 function renderShare(main) {
   const connected = !!(syncCfg.dbUrl && syncCfg.roomCode);
+  const aiReady = !!(aiCfg.apiKey && aiCfg.apiKey.trim());
   main.innerHTML = `
     <div class="panel-card">
       <h3 class="panel-title">🏠 부부 실시간 자동 공유 (공유 번호)</h3>
@@ -1263,25 +1821,53 @@ function renderShare(main) {
         <input type="url" class="form-input" id="inDbUrl" value="${escapeHtml(syncCfg.dbUrl)}" placeholder="https://xxx-default-rtdb.asia-southeast1.firebasedatabase.app" />
       </div>
 
-      <button class="full-btn btn-primary" onclick="connectRoom()">🔗 공유 번호로 실시간 연결하기</button>
+      <button type="button" class="full-btn btn-primary" onclick="connectRoom()">🔗 공유 번호로 실시간 연결하기</button>
 
       ${connected ? `
-        <button class="full-btn btn-kakao" onclick="copyInviteLink()">📲 배우자 폰 1회 연결용 초대 링크 복사</button>
+        <button type="button" class="full-btn btn-kakao" onclick="copyInviteLink()">📲 배우자 폰 1회 연결용 초대 링크 복사</button>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <button class="full-btn btn-outline" style="margin-bottom:0;" onclick="pullFromCloud(true)">🔄 지금 새로고침</button>
-          <button class="full-btn btn-danger-outline" style="margin-bottom:0;" onclick="disconnectRoom()">연결 해제</button>
+          <button type="button" class="full-btn btn-outline" style="margin-bottom:0;" onclick="pullFromCloud(true)">🔄 지금 새로고침</button>
+          <button type="button" class="full-btn btn-danger-outline" style="margin-bottom:0;" onclick="disconnectRoom()">연결 해제</button>
         </div>
       ` : ''}
     </div>
 
     <div class="panel-card">
+      <h3 class="panel-title">🤖 Gemini AI 영수증·카메라 인식 설정</h3>
+      <p class="panel-desc">영수증 냉장/냉동 분류와 식재료·밀키트·냉동나물 인식에 사용할 Gemini API 키를 브라우저에 저장합니다.</p>
+      <div class="status-banner ${aiReady ? 'banner-on' : 'banner-off'}">
+        <span>${aiReady ? `🟢 API 키 저장됨 (${escapeHtml(aiCfg.model || 'gemini-2.5-flash')})` : '⚪ API 키 미등록 (수동 수정/일괄 입고 모드)'}</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Gemini API Key</label>
+        <input type="password" class="form-input" id="inAiKey" value="${escapeHtml(aiCfg.apiKey || '')}" placeholder="AIza..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label">모델 선택</label>
+        <select class="form-select" id="inAiModel">
+          <option value="gemini-2.5-flash" ${(aiCfg.model || 'gemini-2.5-flash') === 'gemini-2.5-flash' ? 'selected' : ''}>gemini-2.5-flash (권장 · 빠름)</option>
+          <option value="gemini-2.0-flash" ${aiCfg.model === 'gemini-2.0-flash' ? 'selected' : ''}>gemini-2.0-flash</option>
+        </select>
+      </div>
+      <button type="button" class="full-btn btn-blue" onclick="saveAiSettings()">💾 AI 인식 설정 저장</button>
+    </div>
+
+    <div class="panel-card">
       <h3 class="panel-title">🛡️ 데이터 영구 백업 및 복원</h3>
       <p class="panel-desc">기기를 바꾸거나 만약을 대비해 전체 재고를 백업 코드로 보관할 수 있습니다.</p>
-      <button class="full-btn btn-dark" onclick="exportBackupText()">📋 현재 재고 백업 코드 복사</button>
+      <button type="button" class="full-btn btn-dark" onclick="exportBackupText()">📋 현재 재고 백업 코드 복사</button>
       <textarea class="backup-area" id="backupInput" placeholder="복원할 백업 코드를 여기에 붙여넣으세요..."></textarea>
-      <button class="full-btn btn-outline" onclick="importBackupText()">📥 붙여넣은 백업 데이터로 복원</button>
+      <button type="button" class="full-btn btn-outline" onclick="importBackupText()">📥 붙여넣은 백업 데이터로 복원</button>
     </div>
   `;
+}
+
+function saveAiSettings() {
+  const apiKey = document.getElementById('inAiKey').value.trim();
+  const model = document.getElementById('inAiModel').value;
+  saveAiConfig({ apiKey, model });
+  showToast(apiKey ? '✅ Gemini AI 설정이 저장되었습니다!' : '⚪ API 키가 비워졌습니다.');
+  render();
 }
 
 async function connectRoom() {
