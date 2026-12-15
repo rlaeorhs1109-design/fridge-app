@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="냉장고파먹기" />
-  <title>우리집 냉장고 파먹기 (v2)</title>
+  <title>우리집 냉장고 파먹기 (v3)</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" />
@@ -475,7 +475,7 @@
 <body>
 
   <header class="header">
-    <div class="header-title">🧊 우리집 냉장고 <span class="ver-pill">v2</span></div>
+    <div class="header-title">🧊 우리집 냉장고 <span class="ver-pill">v3</span></div>
     <div class="header-right">
       <button class="sync-chip" id="headerSyncChip" onclick="switchTab('share')">⚪ 공유 미연결</button>
       <button class="install-btn" id="installBtn" onclick="handleInstallClick()">📲 설치</button>
@@ -614,6 +614,22 @@
       <div class="panel-card" style="background:#f9fafb; margin-bottom:0;">
         <p class="panel-title">🍎 아이폰 (Safari 브라우저)</p>
         <p class="panel-desc" style="margin-bottom:0;">화면 하단 중앙의 <strong>[공유 버튼 ⬆️]</strong>을 누른 뒤 아래로 내려 <strong>[홈 화면에 추가]</strong>를 선택해 주세요.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Consume Confirm Modal (v3) -->
+  <div class="modal-backdrop" id="consumeModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title">다 드셨나요?</h3>
+        <button type="button" class="close-x" onclick="closeConsumeModal()">✕</button>
+      </div>
+      <p class="panel-desc" id="consumeModalDesc">이 식재료를 다 드셨는지 확인해 주세요.</p>
+      <div style="display:grid; grid-template-columns: 1fr 1.4fr; gap:8px; margin-top:12px;">
+        <button type="button" class="full-btn btn-outline" style="margin-bottom:0;" onclick="closeConsumeModal()">취소</button>
+        <button type="button" class="full-btn btn-primary" style="margin-bottom:0;" onclick="confirmConsumeItem()">다 먹었어요 (삭제)</button>
       </div>
     </div>
   </div>
@@ -1430,20 +1446,33 @@ function cycleStatus(id) {
   render();
 }
 
+let pendingConsumeId = null;
+
 function consumeAll(id) {
-  const idx = state.items.findIndex(x => x.id === id);
+  const item = state.items.find(x => x.id === id);
+  if (!item) return;
+  pendingConsumeId = id;
+  document.getElementById('consumeModalDesc').innerHTML =
+    `<strong>'${escapeHtml(item.name)}'</strong> 재료를 다 드셨나요?<br/>실수로 누르셨다면 <strong>취소</strong>를 눌러 주세요.`;
+  openModal('consumeModal');
+}
+
+function closeConsumeModal() {
+  pendingConsumeId = null;
+  closeModal('consumeModal');
+}
+
+function confirmConsumeItem() {
+  if (!pendingConsumeId) return;
+  const idx = state.items.findIndex(x => x.id === pendingConsumeId);
+  pendingConsumeId = null;
+  closeModal('consumeModal');
   if (idx === -1) return;
   const item = state.items[idx];
   state.items.splice(idx, 1);
   saveState();
   render();
-  setTimeout(() => {
-    if (confirm(`'${item.name}' 재료를 모두 사용했습니다!\n🛒 장보기 리스트에 바로 담을까요?`)) {
-      addShoppingItem(item.name);
-      showToast(`🛒 '${item.name}' 장보기에 추가됨`);
-      render();
-    }
-  }, 80);
+  showToast(`✓ '${item.name}' 소비 완료 처리되었습니다.`);
 }
 
 const QUICK_ITEMS = [
