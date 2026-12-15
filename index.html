@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+part1 = '''<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="냉장고파먹기" />
-  <title>우리집 냉장고 파먹기 (v3)</title>
+  <title>우리집 냉장고 파먹기 (v4)</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" />
@@ -475,10 +475,10 @@
 <body>
 
   <header class="header">
-    <div class="header-title">🧊 우리집 냉장고 <span class="ver-pill">v3</span></div>
+    <div class="header-title">🧊 우리집 냉장고 <span class="ver-pill">v4</span></div>
     <div class="header-right">
-      <button class="sync-chip" id="headerSyncChip" onclick="switchTab('share')">⚪ 공유 미연결</button>
-      <button class="install-btn" id="installBtn" onclick="handleInstallClick()">📲 설치</button>
+      <button type="button" class="sync-chip" id="headerSyncChip" onclick="switchTab('share')">⚪ 공유 미연결</button>
+      <button type="button" class="install-btn" id="installBtn" onclick="handleInstallClick()">📲 설치</button>
     </div>
   </header>
 
@@ -487,20 +487,20 @@
   <main class="container" id="appMain"></main>
 
   <nav class="bottom-nav">
-    <button class="nav-item active" data-tab="fridge" onclick="switchTab('fridge')">
+    <button type="button" class="nav-item active" data-tab="fridge" onclick="switchTab('fridge')">
       <span class="nav-icon">🧊</span>
       <span>냉장고</span>
     </button>
-    <button class="nav-item" data-tab="recipe" onclick="switchTab('recipe')">
+    <button type="button" class="nav-item" data-tab="recipe" onclick="switchTab('recipe')">
       <span class="nav-icon">🍳</span>
       <span>파먹기 레시피</span>
     </button>
-    <button class="nav-item" data-tab="shop" onclick="switchTab('shop')">
+    <button type="button" class="nav-item" data-tab="shop" onclick="switchTab('shop')">
       <span class="nav-icon">🛒</span>
       <span>장보기</span>
       <span class="nav-badge" id="shopBadge" style="display:none;">0</span>
     </button>
-    <button class="nav-item" data-tab="share" onclick="switchTab('share')">
+    <button type="button" class="nav-item" data-tab="share" onclick="switchTab('share')">
       <span class="nav-icon">💑</span>
       <span>실시간 공유</span>
     </button>
@@ -513,7 +513,7 @@
     <div class="modal-sheet">
       <div class="modal-head">
         <h3 class="modal-title" id="itemModalTitle">식재료 등록</h3>
-        <button class="close-x" onclick="closeModal('addModal')">✕</button>
+        <button type="button" class="close-x" onclick="closeModal('addModal')">✕</button>
       </div>
       <div class="form-group" id="quickChipsGroup">
         <span class="form-label">자주 쓰는 재료 빠른 선택</span>
@@ -566,8 +566,8 @@
           <button type="button" class="q-chip" onclick="setModalExpiryOffset(30)">+1개월(냉동)</button>
         </div>
       </div>
-      <button class="full-btn btn-primary" id="itemModalSubmitBtn" style="margin-top:6px;" onclick="saveNewItem()">냉장고에 넣기</button>
-      <button class="full-btn btn-danger-outline" id="itemModalDeleteBtn" style="display:none; margin-bottom:0;" onclick="deleteEditingItem()">🗑️ 이 식재료 삭제하기</button>
+      <button type="button" class="full-btn btn-primary" id="itemModalSubmitBtn" style="margin-top:6px;" onclick="saveNewItem()">냉장고에 넣기</button>
+      <button type="button" class="full-btn btn-danger-outline" id="itemModalDeleteBtn" style="display:none; margin-bottom:0;" onclick="deleteEditingItem()">🗑️ 이 식재료 삭제하기</button>
     </div>
   </div>
 
@@ -575,7 +575,7 @@
     <div class="modal-sheet">
       <div class="modal-head">
         <h3 class="modal-title" id="visionModalTitle">📸 인식 결과 확인 및 입고</h3>
-        <button class="close-x" onclick="closeModal('visionModal')">✕</button>
+        <button type="button" class="close-x" onclick="closeModal('visionModal')">✕</button>
       </div>
       <img id="visionPreviewImg" class="preview-thumb" alt="촬영 미리보기" />
       <p class="panel-desc" id="visionGuideText" style="margin-bottom:10px;">
@@ -593,11 +593,11 @@
     <div class="modal-sheet">
       <div class="modal-head">
         <h3 class="modal-title" id="deductTitle">요리 완료! 쓴 재료 차감</h3>
-        <button class="close-x" onclick="closeModal('deductModal')">✕</button>
+        <button type="button" class="close-x" onclick="closeModal('deductModal')">✕</button>
       </div>
       <p class="panel-desc">레시피 정량과 상관없이 <strong>실제로 쓰신 만큼만</strong> 조절하거나 '다 씀'을 눌러주세요.</p>
       <div id="deductList"></div>
-      <button class="full-btn btn-primary" style="margin-top:12px;" onclick="applyDeduction()">차감 내용 반영하기</button>
+      <button type="button" class="full-btn btn-primary" style="margin-top:12px;" onclick="applyDeduction()">차감 내용 반영하기</button>
     </div>
   </div>
 
@@ -605,7 +605,7 @@
     <div class="modal-sheet">
       <div class="modal-head">
         <h3 class="modal-title">📲 스마트폰 앱으로 설치하기</h3>
-        <button class="close-x" onclick="closeModal('installModal')">✕</button>
+        <button type="button" class="close-x" onclick="closeModal('installModal')">✕</button>
       </div>
       <div class="panel-card" style="background:#f9fafb;">
         <p class="panel-title">🤖 갤럭시 (Chrome 브라우저)</p>
@@ -618,8 +618,6 @@
     </div>
   </div>
 
-
-  <!-- Consume Confirm Modal (v3) -->
   <div class="modal-backdrop" id="consumeModal">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -633,8 +631,9 @@
       </div>
     </div>
   </div>
+'''
 
-<script>
+part2 = '''<script>
 (function initPWA() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -789,7 +788,7 @@ let isSyncConnected = false;
 let lastSyncTimeText = '';
 
 function getRoomEndpoint(dbUrl, roomCode) {
-  const cleanUrl = (dbUrl || '').trim().replace(/\/+$/, '');
+  const cleanUrl = (dbUrl || '').trim().replace(/\\/+$/, '');
   const cleanRoom = (roomCode || '').trim().replace(/[^a-zA-Z0-9가-힣_-]/g, '');
   if (!cleanUrl || !cleanRoom) return '';
   return `${cleanUrl}/rooms/${encodeURIComponent(cleanRoom)}.json`;
@@ -1016,14 +1015,14 @@ async function analyzeWithGemini(base64, mimeType, kind) {
         '냉동식품(아이스크림, 냉동만두/피자/고기/해산물, 냉동나물 등)은 반드시 "냉동"으로 분류하세요.',
         '각 품목에 대해 다음 필드를 가진 JSON 배열만 반환하세요:',
         '[{"name":"품목명","loc":"냉장|냉동|실온","mode":"count|status","qty":1,"unit":"개","status":"full","expiryDays":7,"note":"비고"}]'
-      ].join('\n')
+      ].join('\\n')
     : [
         '이 사진은 식재료, 밀키트/완조리 음식, 또는 시골에서 받아 삶아 얼린 나물반찬 등 식품 사진입니다.',
         '사진 속 품목을 식별하고 보관 위치("냉장", "냉동", "실온")와 수량/상태를 제안해 주세요.',
         '지퍼백/용기에 담긴 데친 나물반찬이나 냉동 보관용 식품처럼 보이면 loc를 "냉동"으로, 밀키트/반찬/유제품/육류/채소는 특성에 맞게 "냉장" 또는 "냉동"으로 분류하세요.',
         '각 품목에 대해 다음 필드를 가진 JSON 배열만 반환하세요:',
         '[{"name":"식별된 품목명","loc":"냉장|냉동|실온","mode":"count|status","qty":1,"unit":"개","status":"full","expiryDays":5,"note":"인식 특징(예: 삶아 얼린 나물, 밀키트 등)"}]'
-      ].join('\n');
+      ].join('\\n');
 
   const body = {
     contents: [{ role: 'user', parts: [{ text: promptText }, { inlineData: { mimeType, data: base64 } }] }],
@@ -1291,22 +1290,36 @@ function render() {
   else if (currentTab === 'share') renderShare(main);
 }
 
-function renderFridge(main) {
-  const total = state.items.length;
-  const urgentItems = state.items.filter(it => {
-    const info = getExpiryInfo(it.expiry);
-    return info.cls === 'badge-urgent' || info.cls === 'badge-soon';
-  }).sort((a, b) => getExpiryInfo(a.expiry).diff - getExpiryInfo(b.expiry).diff);
+const CHO_LIST = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+function getChosungString(str) {
+  let out = '';
+  for (let i = 0; i < str.length; i++) {
+    const code = str.charCodeAt(i);
+    if (code >= 0xAC00 && code <= 0xD7A3) {
+      out += CHO_LIST[Math.floor((code - 0xAC00) / 588)];
+    } else {
+      out += str[i];
+    }
+  }
+  return out;
+}
 
-  const urgentOrLowCount = state.items.filter(isUrgentOrSoonItem).length;
-  const shopCount = state.shopping.filter(s => !s.checked).length;
+function matchesSearchQuery(itemName, query) {
+  const q = String(query || '').trim().toLowerCase();
+  if (!q) return true;
+  const target = String(itemName || '').toLowerCase();
+  if (target.includes(q)) return true;
+  const choTarget = getChosungString(String(itemName || '')).toLowerCase();
+  return choTarget.includes(q);
+}
 
+function getSortedFilteredFridgeItems() {
   let filtered = state.items.filter(it => {
     const matchLoc =
       fridgeFilter === '전체' ? true :
       fridgeFilter === '임박·부족' ? isUrgentOrSoonItem(it) :
       it.loc === fridgeFilter;
-    const matchSearch = !searchQuery || it.name.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchSearch = matchesSearchQuery(it.name, searchQuery);
     return matchLoc && matchSearch;
   });
 
@@ -1322,6 +1335,83 @@ function renderFridge(main) {
   } else if (fridgeSort === 'name') {
     filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name, 'ko'));
   }
+  return filtered;
+}
+
+function buildFridgeListHtml(filtered) {
+  if (filtered.length === 0) {
+    const msg = searchQuery
+      ? `'<strong>${escapeHtml(searchQuery)}</strong>'에 맞는 식재료가 없습니다.<br/>초성(예: ㅅㄱㅅ, ㄷㅂ, ㄴㅁ)이나 재료명으로 다시 찾아보세요!`
+      : `표시할 식재료가 없습니다.<br/><strong>[+ 재료 추가]</strong> 또는 <strong>[영수증·카메라 스캔]</strong>으로 등록해 보세요!`;
+    return `<div class="panel-card" style="text-align:center; padding:36px 16px; color:var(--muted);">
+      <div style="font-size:32px; margin-bottom:8px;">🥬</div>
+      <div>${msg}</div>
+    </div>`;
+  }
+  return filtered.map(it => {
+    const exp = getExpiryInfo(it.expiry);
+    const cardUrgentCls = exp.cls === 'badge-urgent' ? 'card-urgent' : (exp.cls === 'badge-soon' ? 'card-soon' : '');
+    let ctrlHtml = '';
+    if (it.mode === 'count') {
+      ctrlHtml = `
+        <div class="qty-ctrl">
+          <button type="button" class="q-btn" onclick="changeQty('${it.id}', -1)">−</button>
+          <span class="q-val">${it.qty}${it.unit}</span>
+          <button type="button" class="q-btn" onclick="changeQty('${it.id}', 1)">+</button>
+        </div>`;
+    } else {
+      const stMap = {
+        full: { txt: '🟢 넉넉함', cls: 'st-full' },
+        half: { txt: '🟡 절반 남음', cls: 'st-half' },
+        low:  { txt: '🔴 거의 다 씀', cls: 'st-low' }
+      };
+      const cur = stMap[it.status] || stMap.full;
+      ctrlHtml = `
+        <div class="qty-ctrl">
+          <button type="button" class="status-pill-btn ${cur.cls}" onclick="cycleStatus('${it.id}')">${cur.txt}</button>
+          <button type="button" class="q-btn" title="다 씀 처리" onclick="consumeAll('${it.id}')">✓</button>
+        </div>`;
+    }
+    const metaText = it.expiry ? `소비기한: ${it.expiry}` : '상시 보관';
+    return `
+      <div class="item-card ${cardUrgentCls}">
+        <div class="item-left">
+          <div class="item-top">
+            <span class="badge ${getLocBadgeClass(it.loc)}">${it.loc}</span>
+            <span class="item-name">${escapeHtml(it.name)}</span>
+            ${exp.label ? `<span class="badge ${exp.cls}">${exp.label}</span>` : ''}
+          </div>
+          <div class="item-meta">${metaText}</div>
+        </div>
+        <button type="button" class="pencil-btn" title="이름·보관위치·소비기한 수정" onclick="openEditModal('${it.id}')">✏️</button>
+        ${ctrlHtml}
+      </div>`;
+  }).join('');
+}
+
+function updateFridgeDynamicSections(skipInputSync = false) {
+  const listEl = document.getElementById('fridgeListArea');
+  if (!listEl) return;
+  const filtered = getSortedFilteredFridgeItems();
+  listEl.innerHTML = buildFridgeListHtml(filtered);
+  const clrBtn = document.getElementById('clearSearchBtn');
+  if (clrBtn) clrBtn.style.display = searchQuery ? 'inline-flex' : 'none';
+  if (!skipInputSync) {
+    const inp = document.getElementById('fridgeSearchInput');
+    if (inp && inp.value !== searchQuery) inp.value = searchQuery;
+  }
+}
+
+function renderFridge(main) {
+  const total = state.items.length;
+  const urgentItems = state.items.filter(it => {
+    const info = getExpiryInfo(it.expiry);
+    return info.cls === 'badge-urgent' || info.cls === 'badge-soon';
+  }).sort((a, b) => getExpiryInfo(a.expiry).diff - getExpiryInfo(b.expiry).diff);
+
+  const urgentOrLowCount = state.items.filter(isUrgentOrSoonItem).length;
+  const shopCount = state.shopping.filter(s => !s.checked).length;
+  const filtered = getSortedFilteredFridgeItems();
 
   let urgentBannerHtml = '';
   if (urgentItems.length > 0) {
@@ -1342,91 +1432,63 @@ function renderFridge(main) {
       </div>`;
   }
 
-  let listHtml = '';
-  if (filtered.length === 0) {
-    listHtml = `<div class="panel-card" style="text-align:center; padding:36px 16px; color:var(--muted);">
-      <div style="font-size:32px; margin-bottom:8px;">🥬</div>
-      <div>표시할 식재료가 없습니다.<br/><strong>[+ 재료 추가]</strong> 또는 <strong>[영수증·카메라 스캔]</strong>으로 등록해 보세요!</div>
-    </div>`;
+  const listHtml = buildFridgeListHtml(filtered);
+  const activeTag = document.activeElement && document.activeElement.id === 'fridgeSearchInput';
+  if (!activeTag || !document.getElementById('fridgeListArea')) {
+    main.innerHTML = `
+      ${urgentBannerHtml}
+      <div class="summary-bar">
+        <div class="sum-box" onclick="setFridgeFilter('전체')"><div class="sum-num">${total}개</div><div class="sum-lbl">보유 식재료</div></div>
+        <div class="sum-box" onclick="setFridgeFilter('임박·부족')"><div class="sum-num" style="color:var(--danger);">${urgentOrLowCount}개</div><div class="sum-lbl">임박·부족</div></div>
+        <div class="sum-box" onclick="switchTab('shop')"><div class="sum-num" style="color:var(--info);">${shopCount}개</div><div class="sum-lbl">장볼 품목</div></div>
+      </div>
+      <div class="scan-row">
+        <button type="button" class="scan-btn" onclick="triggerScan('receipt')">🧾 영수증 냉장/냉동 스캔</button>
+        <button type="button" class="scan-btn smart" onclick="triggerScan('smart')">📷 식재료·밀키트·나물 인식</button>
+      </div>
+      <div class="pills">
+        ${['전체', '임박·부족', '냉장', '냉동', '실온'].map(loc => `
+          <button type="button" class="pill ${loc === '임박·부족' ? 'urgent-pill' : ''} ${fridgeFilter === loc ? 'active' : ''}" onclick="setFridgeFilter('${loc}')">${loc}</button>
+        `).join('')}
+      </div>
+      <div class="action-row" style="align-items:center;">
+        <div style="position:relative; flex:1; display:flex; align-items:center;">
+          <input type="text" id="fridgeSearchInput" class="search-input" style="padding-right:32px; width:100%;" placeholder="🔍 재료·초성 검색 (예: 두부, ㄷㅂ)" value="${escapeHtml(searchQuery)}" oninput="onSearchInput(this.value)" />
+          <button type="button" id="clearSearchBtn" onclick="clearSearchInput()" style="display:${searchQuery ? 'inline-flex' : 'none'}; position:absolute; right:8px; width:22px; height:22px; border:none; border-radius:50%; background:#e5e7eb; color:#4b5563; font-size:12px; font-weight:800; align-items:center; justify-content:center; cursor:pointer;">✕</button>
+        </div>
+        <button type="button" class="add-main-btn" style="height:40px;" onclick="openAddModal()">+ 재료 추가</button>
+      </div>
+      <div class="sort-bar">
+        <span class="tap-edit-hint">💡 ✏️ 버튼을 누르면 이름·냉장/냉동·소비기한 수정</span>
+        <select class="sort-select" onchange="setFridgeSort(this.value)">
+          <option value="expiry" ${fridgeSort === 'expiry' ? 'selected' : ''}>⏰ 소비기한 임박순</option>
+          <option value="recent" ${fridgeSort === 'recent' ? 'selected' : ''}>🆕 최근 등록순</option>
+          <option value="name" ${fridgeSort === 'name' ? 'selected' : ''}>🔤 가나다순</option>
+        </select>
+      </div>
+      <div id="fridgeListArea">${listHtml}</div>
+    `;
   } else {
-    listHtml = filtered.map(it => {
-      const exp = getExpiryInfo(it.expiry);
-      const cardUrgentCls = exp.cls === 'badge-urgent' ? 'card-urgent' : (exp.cls === 'badge-soon' ? 'card-soon' : '');
-      let ctrlHtml = '';
-      if (it.mode === 'count') {
-        ctrlHtml = `
-          <div class="qty-ctrl">
-            <button type="button" class="q-btn" onclick="changeQty('${it.id}', -1)">−</button>
-            <span class="q-val">${it.qty}${it.unit}</span>
-            <button type="button" class="q-btn" onclick="changeQty('${it.id}', 1)">+</button>
-          </div>`;
-      } else {
-        const stMap = {
-          full: { txt: '🟢 넉넉함', cls: 'st-full' },
-          half: { txt: '🟡 절반 남음', cls: 'st-half' },
-          low:  { txt: '🔴 거의 다 씀', cls: 'st-low' }
-        };
-        const cur = stMap[it.status] || stMap.full;
-        ctrlHtml = `
-          <div class="qty-ctrl">
-            <button type="button" class="status-pill-btn ${cur.cls}" onclick="cycleStatus('${it.id}')">${cur.txt}</button>
-            <button type="button" class="q-btn" title="다 씀 처리" onclick="consumeAll('${it.id}')">✓</button>
-          </div>`;
-      }
-      const metaText = it.expiry
-        ? `소비기한: ${it.expiry}`
-        : '상시 보관';
-      return `
-        <div class="item-card ${cardUrgentCls}">
-          <div class="item-left">
-            <div class="item-top">
-              <span class="badge ${getLocBadgeClass(it.loc)}">${it.loc}</span>
-              <span class="item-name">${escapeHtml(it.name)}</span>
-              ${exp.label ? `<span class="badge ${exp.cls}">${exp.label}</span>` : ''}
-            </div>
-            <div class="item-meta">${metaText}</div>
-          </div>
-          <button type="button" class="pencil-btn" title="이름·보관위치·소비기한 수정" onclick="openEditModal('${it.id}')">✏️</button>
-          ${ctrlHtml}
-        </div>`;
-    }).join('');
+    updateFridgeDynamicSections(true);
   }
-
-  main.innerHTML = `
-    ${urgentBannerHtml}
-    <div class="summary-bar">
-      <div class="sum-box" onclick="setFridgeFilter('전체')"><div class="sum-num">${total}개</div><div class="sum-lbl">보유 식재료</div></div>
-      <div class="sum-box" onclick="setFridgeFilter('임박·부족')"><div class="sum-num" style="color:var(--danger);">${urgentOrLowCount}개</div><div class="sum-lbl">임박·부족</div></div>
-      <div class="sum-box" onclick="switchTab('shop')"><div class="sum-num" style="color:var(--info);">${shopCount}개</div><div class="sum-lbl">장볼 품목</div></div>
-    </div>
-    <div class="scan-row">
-      <button type="button" class="scan-btn" onclick="triggerScan('receipt')">🧾 영수증 냉장/냉동 스캔</button>
-      <button type="button" class="scan-btn smart" onclick="triggerScan('smart')">📷 식재료·밀키트·나물 인식</button>
-    </div>
-    <div class="pills">
-      ${['전체', '임박·부족', '냉장', '냉동', '실온'].map(loc => `
-        <button type="button" class="pill ${loc === '임박·부족' ? 'urgent-pill' : ''} ${fridgeFilter === loc ? 'active' : ''}" onclick="setFridgeFilter('${loc}')">${loc}</button>
-      `).join('')}
-    </div>
-    <div class="action-row">
-      <input type="text" class="search-input" placeholder="🔍 재료 검색 (예: 두부, 고등어)" value="${escapeHtml(searchQuery)}" oninput="onSearchInput(this.value)" />
-      <button type="button" class="add-main-btn" onclick="openAddModal()">+ 재료 추가</button>
-    </div>
-    <div class="sort-bar">
-      <span class="tap-edit-hint">💡 ✏️ 버튼을 누르면 이름·냉장/냉동·소비기한 수정</span>
-      <select class="sort-select" onchange="setFridgeSort(this.value)">
-        <option value="expiry" ${fridgeSort === 'expiry' ? 'selected' : ''}>⏰ 소비기한 임박순</option>
-        <option value="recent" ${fridgeSort === 'recent' ? 'selected' : ''}>🆕 최근 등록순</option>
-        <option value="name" ${fridgeSort === 'name' ? 'selected' : ''}>🔤 가나다순</option>
-      </select>
-    </div>
-    ${listHtml}
-  `;
 }
 
 function setFridgeFilter(loc) { fridgeFilter = loc; render(); }
 function setFridgeSort(sort) { fridgeSort = sort; render(); }
-function onSearchInput(val) { searchQuery = val; render(); }
+function onSearchInput(val) {
+  searchQuery = val;
+  updateFridgeDynamicSections(true);
+}
+
+function clearSearchInput() {
+  searchQuery = '';
+  const inp = document.getElementById('fridgeSearchInput');
+  if (inp) {
+    inp.value = '';
+    inp.focus();
+  }
+  updateFridgeDynamicSections(true);
+}
 
 function changeQty(id, delta) {
   const idx = state.items.findIndex(x => x.id === id);
@@ -1604,11 +1666,11 @@ function deleteEditingItem() {
 
 function computeMatchedRecipes() {
   if (recipeCache) return recipeCache;
-  const ownedNames = state.items.map(i => i.name.replace(/\s+/g, ''));
+  const ownedNames = state.items.map(i => i.name.replace(/\\s+/g, ''));
   recipeCache = RECIPES.map(rec => {
     const have = [], miss = [];
     rec.ings.forEach(ing => {
-      const clean = ing.replace(/\s+/g, '');
+      const clean = ing.replace(/\\s+/g, '');
       if (ownedNames.some(o => o.includes(clean) || clean.includes(o))) have.push(ing);
       else miss.push(ing);
     });
@@ -1901,7 +1963,7 @@ function saveAiSettings() {
 
 async function connectRoom() {
   const roomCode = document.getElementById('inRoomCode').value.trim();
-  const dbUrl = document.getElementById('inDbUrl').value.trim().replace(/\/+$/, '');
+  const dbUrl = document.getElementById('inDbUrl').value.trim().replace(/\\/+$/, '');
   if (!roomCode) { alert('공유 번호를 입력해 주세요. (예: WOORI-1234)'); return; }
   if (!dbUrl || !dbUrl.startsWith('https://')) {
     alert('Firebase Realtime Database 주소(https://...)를 입력해 주세요.');
@@ -1920,8 +1982,8 @@ async function connectRoom() {
 
     if (remote && Array.isArray(remote.items) && remote.items.length > 0) {
       const useRemote = confirm(
-        `공유 번호 [${roomCode}]에 이미 저장된 식재료 ${remote.items.length}개가 있습니다.\n\n` +
-        `[확인] 서버 데이터(${remote.items.length}개)를 내 폰으로 불러오기\n` +
+        `공유 번호 [${roomCode}]에 이미 저장된 식재료 ${remote.items.length}개가 있습니다.\\n\\n` +
+        `[확인] 서버 데이터(${remote.items.length}개)를 내 폰으로 불러오기\\n` +
         `[취소] 현재 내 폰 데이터(${state.items.length}개)로 서버 덮어쓰기`
       );
       if (useRemote) {
@@ -2024,3 +2086,10 @@ render();
 </script>
 </body>
 </html>
+'''
+
+full_v4 = part1 + "\n" + part2
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(full_v4)
+
+print("Generated clean v4 index.html, bytes:", len(full_v4))
