@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="냉장고파먹기" />
-  <title>우리집 냉장고 파먹기 (v4)</title>
+  <title>우리집 냉장고 파먹기 (v5)</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" />
@@ -475,7 +475,7 @@
 <body>
 
   <header class="header">
-    <div class="header-title">🧊 우리집 냉장고 <span class="ver-pill">v4</span></div>
+    <div class="header-title">🧊 우리집 냉장고 <span class="ver-pill">v5</span></div>
     <div class="header-right">
       <button type="button" class="sync-chip" id="headerSyncChip" onclick="switchTab('share')">⚪ 공유 미연결</button>
       <button type="button" class="install-btn" id="installBtn" onclick="handleInstallClick()">📲 설치</button>
@@ -497,7 +497,7 @@
     </button>
     <button type="button" class="nav-item" data-tab="shop" onclick="switchTab('shop')">
       <span class="nav-icon">🛒</span>
-      <span>장보기</span>
+      <span>장바구니</span>
       <span class="nav-badge" id="shopBadge" style="display:none;">0</span>
     </button>
     <button type="button" class="nav-item" data-tab="share" onclick="switchTab('share')">
@@ -1339,12 +1339,20 @@ function getSortedFilteredFridgeItems() {
 
 function buildFridgeListHtml(filtered) {
   if (filtered.length === 0) {
-    const msg = searchQuery
-      ? `'<strong>${escapeHtml(searchQuery)}</strong>'에 맞는 식재료가 없습니다.<br/>초성(예: ㅅㄱㅅ, ㄷㅂ, ㄴㅁ)이나 재료명으로 다시 찾아보세요!`
-      : `표시할 식재료가 없습니다.<br/><strong>[+ 재료 추가]</strong> 또는 <strong>[영수증·카메라 스캔]</strong>으로 등록해 보세요!`;
+    if (searchQuery && searchQuery.trim()) {
+      const qClean = escapeHtml(searchQuery.trim());
+      return `<div class="panel-card" style="text-align:center; padding:28px 16px; color:var(--muted);">
+        <div style="font-size:32px; margin-bottom:8px;">🥬</div>
+        <div style="margin-bottom:12px;">'<strong>${qClean}</strong>'에 맞는 식재료가 냉장고에 없습니다.<br/>초성(예: ㅅㄱㅅ, ㄷㅂ, ㄴㅁ)이나 재료명으로 다시 찾아보세요!</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="full-btn btn-blue" style="margin-bottom:0; font-size:13px;" onclick="addSearchedItemToCartAndGo(true)">🛒 '${qClean}' 장바구니 담고 이동</button>
+          <button type="button" class="full-btn btn-outline" style="margin-bottom:0; font-size:13px; border-color:#93c5fd; color:#1d4ed8;" onclick="addSearchedItemToCartAndGo(false)">+ 장바구니에만 담기</button>
+        </div>
+      </div>`;
+    }
     return `<div class="panel-card" style="text-align:center; padding:36px 16px; color:var(--muted);">
       <div style="font-size:32px; margin-bottom:8px;">🥬</div>
-      <div>${msg}</div>
+      <div>표시할 식재료가 없습니다.<br/><strong>[+ 재료 추가]</strong> 또는 <strong>[영수증·카메라 스캔]</strong>으로 등록해 보세요!</div>
     </div>`;
   }
   return filtered.map(it => {
@@ -1439,16 +1447,19 @@ function renderFridge(main) {
       <div class="summary-bar">
         <div class="sum-box" onclick="setFridgeFilter('전체')"><div class="sum-num">${total}개</div><div class="sum-lbl">보유 식재료</div></div>
         <div class="sum-box" onclick="setFridgeFilter('임박·부족')"><div class="sum-num" style="color:var(--danger);">${urgentOrLowCount}개</div><div class="sum-lbl">임박·부족</div></div>
-        <div class="sum-box" onclick="switchTab('shop')"><div class="sum-num" style="color:var(--info);">${shopCount}개</div><div class="sum-lbl">장볼 품목</div></div>
+        <div class="sum-box" onclick="switchTab('shop')"><div class="sum-num" style="color:var(--info);">${shopCount}개</div><div class="sum-lbl">장바구니 품목</div></div>
       </div>
       <div class="scan-row">
         <button type="button" class="scan-btn" onclick="triggerScan('receipt')">🧾 영수증 냉장/냉동 스캔</button>
         <button type="button" class="scan-btn smart" onclick="triggerScan('smart')">📷 식재료·밀키트·나물 인식</button>
       </div>
-      <div class="pills">
-        ${['전체', '임박·부족', '냉장', '냉동', '실온'].map(loc => `
-          <button type="button" class="pill ${loc === '임박·부족' ? 'urgent-pill' : ''} ${fridgeFilter === loc ? 'active' : ''}" onclick="setFridgeFilter('${loc}')">${loc}</button>
-        `).join('')}
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+        <div class="pills" style="padding-bottom:0; flex:1;">
+          ${['전체', '임박·부족', '냉장', '냉동', '실온'].map(loc => `
+            <button type="button" class="pill ${loc === '임박·부족' ? 'urgent-pill' : ''} ${fridgeFilter === loc ? 'active' : ''}" onclick="setFridgeFilter('${loc}')">${loc}</button>
+          `).join('')}
+        </div>
+        <button type="button" onclick="quickAddSearchToCart()" style="height:34px; padding:0 12px; border-radius:10px; border:1px solid #93c5fd; background:#eff6ff; color:#1d4ed8; font-size:12px; font-weight:800; white-space:nowrap; cursor:pointer; flex-shrink:0;">🛒 장바구니</button>
       </div>
       <div class="action-row" style="align-items:center;">
         <div style="position:relative; flex:1; display:flex; align-items:center;">
@@ -1477,6 +1488,31 @@ function setFridgeSort(sort) { fridgeSort = sort; render(); }
 function onSearchInput(val) {
   searchQuery = val;
   updateFridgeDynamicSections(true);
+}
+
+
+function addSearchedItemToCartAndGo(moveToCart) {
+  const q = String(searchQuery || '').trim();
+  if (!q) {
+    switchTab('shop');
+    return;
+  }
+  addShoppingItem(q);
+  showToast(`🛒 '${q}' 장바구니에 담았습니다!`);
+  if (moveToCart) {
+    switchTab('shop');
+  } else {
+    render();
+  }
+}
+
+function quickAddSearchToCart() {
+  const q = String(searchQuery || '').trim();
+  if (q) {
+    addShoppingItem(q);
+    showToast(`🛒 '${q}' 장바구니에 담았습니다!`);
+  }
+  switchTab('shop');
 }
 
 function clearSearchInput() {
