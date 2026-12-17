@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="냉장고파먹기" />
-  <title>우리집 냉장고 파먹기 (v6)</title>
+  <title>우리집 냉장고 파먹기 (v7)</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" />
@@ -37,6 +37,7 @@
       padding-top: calc(58px + var(--safe-top));
       padding-bottom: calc(74px + var(--safe-bottom));
       overscroll-behavior-y: none;
+      overflow-x: hidden;
     }
     .header {
       position: fixed;
@@ -104,6 +105,16 @@
       margin: 0 auto;
       padding: 12px 14px;
     }
+    @keyframes tabSlideFromRight {
+      from { opacity: 0.45; transform: translateX(22px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes tabSlideFromLeft {
+      from { opacity: 0.45; transform: translateX(-22px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .tab-slide-left { animation: tabSlideFromRight 0.18s ease-out; }
+    .tab-slide-right { animation: tabSlideFromLeft 0.18s ease-out; }
     .urgent-alert-banner {
       background: linear-gradient(135deg, #fef2f2 0%, #fffbeb 100%);
       border: 1.5px solid #fca5a5;
@@ -475,7 +486,7 @@
 <body>
 
   <header class="header">
-    <div class="header-title">🧊 우리집 냉장고 <span class="ver-pill">v6</span></div>
+    <div class="header-title">🧊 우리집 냉장고 <span class="ver-pill">v7</span></div>
     <div class="header-right">
       <button type="button" class="sync-chip" id="headerSyncChip" onclick="switchTab('share')">⚪ 공유 미연결</button>
       <button type="button" class="install-btn" id="installBtn" onclick="handleInstallClick()">📲 설치</button>
@@ -1241,6 +1252,7 @@ const RECIPES = [
   { name: '부드러운 우유 감자수프', cat: '반찬·야식', ings: ['감자', '우유', '버터', '양파'], steps: '버터에 양파와 얇게 썬 감자를 볶다가 우유를 붓고 푹 익힌 뒤 으깨어 소금·후추로 간합니다.' }
 ];
 
+const TAB_ORDER = ['fridge', 'recipe', 'shop', 'share'];
 let currentTab = 'fridge';
 let fridgeFilter = '전체';
 let fridgeSort = 'expiry';
@@ -1249,13 +1261,117 @@ let recipeCat = '전체';
 let deductDraft = [];
 let editingItemId = null;
 
-function switchTab(tab) {
+function switchTab(tab, swipeDir = '') {
+  if (swipeDir && document.activeElement && typeof document.activeElement.blur === 'function') {
+    const tag = (document.activeElement.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') {
+      document.activeElement.blur();
+    }
+  }
   currentTab = tab;
   document.querySelectorAll('.nav-item').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tab);
   });
   render();
+  if (swipeDir) {
+    window.scrollTo(0, 0);
+    const main = document.getElementById('appMain');
+    if (main) {
+      main.classList.remove('tab-slide-left', 'tab-slide-right');
+      void main.offsetWidth;
+      main.classList.add(swipeDir === 'left' ? 'tab-slide-left' : 'tab-slide-right');
+    }
+  }
 }
+
+(function initTabSwipe() {
+  let startX = 0;
+  let startY = 0;
+  let startTime = 0;
+  let tracking = false;
+  let lockedOut = false;
+
+  const SWIPE_MIN_X = 60;
+  const SWIPE_MAX_Y = 80;
+  const SWIPE_RATIO = 1.5;
+  const SWIPE_MAX_TIME = 600;
+
+  function shouldIgnoreSwipeTarget(target) {
+    if (document.querySelector('.modal-backdrop.open')) return true;
+    const el = target && target.nodeType === 1 ? target : (target && target.parentElement);
+    if (!el || typeof el.closest !== 'function') return false;
+    if (el.closest('.pills, input, textarea, select, [contenteditable="true"], .qty-ctrl')) {
+      return true;
+    }
+    return false;
+  }
+
+  document.addEventListener('touchstart', (e) => {
+    if (!e.touches || e.touches.length !== 1) {
+      tracking = false;
+      return;
+    }
+    if (shouldIgnoreSwipeTarget(e.target)) {
+      tracking = false;
+      return;
+    }
+    const t = e.touches[0];
+    startX = t.clientX;
+    startY = t.clientY;
+    startTime = Date.now();
+    tracking = true;
+    lockedOut = false;
+  }, { passive: true });
+
+  document.addEventListener('touchmove', (e) => {
+    if (!tracking || lockedOut) return;
+    if (!e.touches || e.touches.length !== 1) {
+      tracking = false;
+      return;
+    }
+    const t = e.touches[0];
+    const dx = t.clientX - startX;
+    const dy = t.clientY - startY;
+    if (Math.abs(dy) > 25 && Math.abs(dy) > Math.abs(dx)) {
+      lockedOut = true;
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchend', (e) => {
+    if (!tracking || lockedOut) {
+      tracking = false;
+      lockedOut = false;
+      return;
+    }
+    tracking = false;
+    if (document.querySelector('.modal-backdrop.open')) return;
+    if (!e.changedTouches || e.changedTouches.length === 0) return;
+
+    const t = e.changedTouches[0];
+    const dx = t.clientX - startX;
+    const dy = t.clientY - startY;
+    const dt = Date.now() - startTime;
+
+    if (dt > SWIPE_MAX_TIME) return;
+    if (Math.abs(dx) < SWIPE_MIN_X) return;
+    if (Math.abs(dy) > SWIPE_MAX_Y) return;
+    if (Math.abs(dx) < Math.abs(dy) * SWIPE_RATIO) return;
+
+    const curIdx = TAB_ORDER.indexOf(currentTab);
+    if (curIdx === -1) return;
+
+    if (dx < 0 && curIdx < TAB_ORDER.length - 1) {
+      switchTab(TAB_ORDER[curIdx + 1], 'left');
+    } else if (dx > 0 && curIdx > 0) {
+      switchTab(TAB_ORDER[curIdx - 1], 'right');
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchcancel', () => {
+    tracking = false;
+    lockedOut = false;
+  }, { passive: true });
+})();
 
 function updateShopBadge() {
   const unchecked = state.shopping.filter(s => !s.checked).length;
